@@ -1,0 +1,78 @@
+# ServerPipeline protobuf-fast (-cpu=1)
+goos: linux
+goarch: arm64
+pkg: github.com/tillknuesting/grpc-protobuf-perf-demo
+BenchmarkServerPipeline/EnrichLog/Std     	   26283	     21422 ns/op	  78.01 MB/s	    3272 B/op	       8 allocs/op
+BenchmarkServerPipeline/EnrichLog/Std     	   27021	     21108 ns/op	  79.17 MB/s	    3272 B/op	       8 allocs/op
+BenchmarkServerPipeline/EnrichLog/Std     	   26712	     21568 ns/op	  77.47 MB/s	    3272 B/op	       8 allocs/op
+BenchmarkServerPipeline/EnrichLog/Std     	   27961	     21235 ns/op	  78.69 MB/s	    3272 B/op	       8 allocs/op
+BenchmarkServerPipeline/EnrichLog/Std     	   26845	     21106 ns/op	  79.17 MB/s	    3272 B/op	       8 allocs/op
+BenchmarkServerPipeline/IngestOrderBatch/Std         	     535	   1148425 ns/op	  38.09 MB/s	  183936 B/op	    1248 allocs/op
+BenchmarkServerPipeline/IngestOrderBatch/Std         	     504	   1139884 ns/op	  38.38 MB/s	  183936 B/op	    1248 allocs/op
+BenchmarkServerPipeline/IngestOrderBatch/Std         	     536	   1143640 ns/op	  38.25 MB/s	  183936 B/op	    1248 allocs/op
+BenchmarkServerPipeline/IngestOrderBatch/Std         	     541	   1127960 ns/op	  38.79 MB/s	  183936 B/op	    1248 allocs/op
+BenchmarkServerPipeline/IngestOrderBatch/Std         	     550	   1143896 ns/op	  38.24 MB/s	  183936 B/op	    1248 allocs/op
+BenchmarkServerPipeline/IngestTelemetry/Std          	    4576	    152160 ns/op	 236.85 MB/s	   41440 B/op	      12 allocs/op
+BenchmarkServerPipeline/IngestTelemetry/Std          	    6512	    155855 ns/op	 231.23 MB/s	   41440 B/op	      12 allocs/op
+BenchmarkServerPipeline/IngestTelemetry/Std          	    6501	    148766 ns/op	 242.25 MB/s	   41440 B/op	      12 allocs/op
+BenchmarkServerPipeline/IngestTelemetry/Std          	    6512	    152192 ns/op	 236.80 MB/s	   41440 B/op	      12 allocs/op
+BenchmarkServerPipeline/IngestTelemetry/Std          	    5689	    151660 ns/op	 237.63 MB/s	   41440 B/op	      12 allocs/op
+BenchmarkServerPipeline/Dispatch200RPCs/Std          	   40401	     13829 ns/op	  12.15 MB/s	    1416 B/op	      15 allocs/op
+BenchmarkServerPipeline/Dispatch200RPCs/Std          	   41894	     13784 ns/op	  12.19 MB/s	    1416 B/op	      15 allocs/op
+BenchmarkServerPipeline/Dispatch200RPCs/Std          	   41623	     13730 ns/op	  12.24 MB/s	    1416 B/op	      15 allocs/op
+BenchmarkServerPipeline/Dispatch200RPCs/Std          	   42336	     13788 ns/op	  12.18 MB/s	    1416 B/op	      15 allocs/op
+BenchmarkServerPipeline/Dispatch200RPCs/Std          	   42985	     13794 ns/op	  12.18 MB/s	    1416 B/op	      15 allocs/op
+PASS
+ok  	github.com/tillknuesting/grpc-protobuf-perf-demo	16.918s
+# GRPCBufconn protobuf-fast
+goos: linux
+goarch: arm64
+pkg: github.com/tillknuesting/grpc-protobuf-perf-demo
+BenchmarkGRPCBufconn/EnrichLog/Std-4     	    2152	    251749 ns/op	   6.64 MB/s	   14823 B/op	     141 allocs/op
+BenchmarkGRPCBufconn/EnrichLog/Std-4     	    2467	    274999 ns/op	   6.08 MB/s	   14821 B/op	     141 allocs/op
+BenchmarkGRPCBufconn/EnrichLog/Std-4     	    2277	    262945 ns/op	   6.35 MB/s	   14816 B/op	     141 allocs/op
+BenchmarkGRPCBufconn/EnrichLog/Std-4     	    2576	    269790 ns/op	   6.19 MB/s	   14801 B/op	     141 allocs/op
+BenchmarkGRPCBufconn/EnrichLog/Std-4     	    2516	    268303 ns/op	   6.23 MB/s	   14829 B/op	     141 allocs/op
+BenchmarkGRPCBufconn/IngestOrderBatch/Std-4         	     230	   2355194 ns/op	  18.58 MB/s	  193049 B/op	    1392 allocs/op
+BenchmarkGRPCBufconn/IngestOrderBatch/Std-4         	     212	   2361913 ns/op	  18.52 MB/s	  193004 B/op	    1392 allocs/op
+BenchmarkGRPCBufconn/IngestOrderBatch/Std-4         	     248	   2396370 ns/op	  18.26 MB/s	  201601 B/op	    1392 allocs/op
+BenchmarkGRPCBufconn/IngestOrderBatch/Std-4         	     243	   2344428 ns/op	  18.66 MB/s	  193014 B/op	    1392 allocs/op
+BenchmarkGRPCBufconn/IngestOrderBatch/Std-4         	     247	   2401340 ns/op	  18.22 MB/s	  197358 B/op	    1392 allocs/op
+BenchmarkGRPCBufconn/IngestTelemetry/Std-4          	     453	   1109495 ns/op	  32.48 MB/s	   50317 B/op	     153 allocs/op
+BenchmarkGRPCBufconn/IngestTelemetry/Std-4          	     498	   1293901 ns/op	  27.85 MB/s	   50205 B/op	     153 allocs/op
+BenchmarkGRPCBufconn/IngestTelemetry/Std-4          	     394	   1404549 ns/op	  25.66 MB/s	   50214 B/op	     153 allocs/op
+BenchmarkGRPCBufconn/IngestTelemetry/Std-4          	     507	   1228993 ns/op	  29.32 MB/s	   50264 B/op	     153 allocs/op
+BenchmarkGRPCBufconn/IngestTelemetry/Std-4          	     498	   1197998 ns/op	  30.08 MB/s	   50204 B/op	     153 allocs/op
+BenchmarkGRPCBufconn/Dispatch200RPCs/Std-4          	    2379	    243383 ns/op	   0.69 MB/s	   11431 B/op	     158 allocs/op
+BenchmarkGRPCBufconn/Dispatch200RPCs/Std-4          	    1962	    264948 ns/op	   0.63 MB/s	   11450 B/op	     158 allocs/op
+BenchmarkGRPCBufconn/Dispatch200RPCs/Std-4          	    1743	    410947 ns/op	   0.41 MB/s	   11472 B/op	     158 allocs/op
+BenchmarkGRPCBufconn/Dispatch200RPCs/Std-4          	    2467	    254546 ns/op	   0.66 MB/s	   11443 B/op	     158 allocs/op
+BenchmarkGRPCBufconn/Dispatch200RPCs/Std-4          	    2514	    265325 ns/op	   0.63 MB/s	   11457 B/op	     158 allocs/op
+PASS
+ok  	github.com/tillknuesting/grpc-protobuf-perf-demo	16.764s
+# GRPCTCP protobuf-fast
+goos: linux
+goarch: arm64
+pkg: github.com/tillknuesting/grpc-protobuf-perf-demo
+BenchmarkGRPCTCP/EnrichLog/Std-4     	    1137	    520561 ns/op	   3.21 MB/s	   14876 B/op	     141 allocs/op
+BenchmarkGRPCTCP/EnrichLog/Std-4     	    1035	    521657 ns/op	   3.20 MB/s	   14852 B/op	     141 allocs/op
+BenchmarkGRPCTCP/EnrichLog/Std-4     	    1257	    520459 ns/op	   3.21 MB/s	   14840 B/op	     141 allocs/op
+BenchmarkGRPCTCP/EnrichLog/Std-4     	     572	    931035 ns/op	   1.79 MB/s	   14814 B/op	     141 allocs/op
+BenchmarkGRPCTCP/EnrichLog/Std-4     	    1088	    513219 ns/op	   3.26 MB/s	   14816 B/op	     141 allocs/op
+BenchmarkGRPCTCP/IngestOrderBatch/Std-4         	     192	   2867406 ns/op	  15.26 MB/s	  199418 B/op	    1393 allocs/op
+BenchmarkGRPCTCP/IngestOrderBatch/Std-4         	     196	   2856800 ns/op	  15.31 MB/s	  204402 B/op	    1393 allocs/op
+BenchmarkGRPCTCP/IngestOrderBatch/Std-4         	     199	   2900040 ns/op	  15.09 MB/s	  236579 B/op	    1393 allocs/op
+BenchmarkGRPCTCP/IngestOrderBatch/Std-4         	     195	   2867177 ns/op	  15.26 MB/s	  215359 B/op	    1393 allocs/op
+BenchmarkGRPCTCP/IngestOrderBatch/Std-4         	     200	   2883397 ns/op	  15.17 MB/s	  204402 B/op	    1393 allocs/op
+BenchmarkGRPCTCP/IngestTelemetry/Std-4          	     349	   1595612 ns/op	  22.59 MB/s	   62292 B/op	     153 allocs/op
+BenchmarkGRPCTCP/IngestTelemetry/Std-4          	     349	   1584717 ns/op	  22.74 MB/s	   53361 B/op	     153 allocs/op
+BenchmarkGRPCTCP/IngestTelemetry/Std-4          	     375	   1553522 ns/op	  23.20 MB/s	   53174 B/op	     153 allocs/op
+BenchmarkGRPCTCP/IngestTelemetry/Std-4          	     350	   1596042 ns/op	  22.58 MB/s	   59552 B/op	     153 allocs/op
+BenchmarkGRPCTCP/IngestTelemetry/Std-4          	     372	   1576184 ns/op	  22.86 MB/s	   59339 B/op	     153 allocs/op
+BenchmarkGRPCTCP/Dispatch200RPCs/Std-4          	    1243	    494570 ns/op	   0.34 MB/s	   11497 B/op	     158 allocs/op
+BenchmarkGRPCTCP/Dispatch200RPCs/Std-4          	    1305	    486219 ns/op	   0.35 MB/s	   11463 B/op	     158 allocs/op
+BenchmarkGRPCTCP/Dispatch200RPCs/Std-4          	    1347	    484566 ns/op	   0.35 MB/s	   11438 B/op	     158 allocs/op
+BenchmarkGRPCTCP/Dispatch200RPCs/Std-4          	    1117	    484297 ns/op	   0.35 MB/s	   11561 B/op	     158 allocs/op
+BenchmarkGRPCTCP/Dispatch200RPCs/Std-4          	    1254	    488962 ns/op	   0.34 MB/s	   11473 B/op	     158 allocs/op
+PASS
+ok  	github.com/tillknuesting/grpc-protobuf-perf-demo	16.465s

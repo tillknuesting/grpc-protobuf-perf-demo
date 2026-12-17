@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 1020" width="1220" height="1020" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+<rect width="1220" height="1020" rx="14" fill="#FFFFFF"/>
+<text x="28" y="38" font-size="22" font-weight="700" fill="#0F172A">gRPC Microservice Protobuf Benchmark — 203-RPC Enterprise Schema</text>
+<text x="28" y="60" font-size="12.5" fill="#475569">Raspberry Pi 4 (ARM64 Cortex-A72, 48 KiB L1i) · Go 1.27.4 · google.golang.org/grpc v1.86.0 · 5-sample medians</text>
+<rect x="28" y="75" width="12" height="12" rx="3" fill="#64748B"/>
+<text x="45" y="85.5" font-size="11.5" font-weight="600" fill="#0F172A">Stock google.golang.org/protobuf</text>
+<rect x="248" y="75" width="12" height="12" rx="3" fill="#D97706"/>
+<text x="265" y="85.5" font-size="11.5" font-weight="600" fill="#0F172A">vtprotobuf (2.1 MiB codegen)</text>
+<rect x="446" y="75" width="12" height="12" rx="3" fill="#2563EB"/>
+<text x="463" y="85.5" font-size="11.5" font-weight="600" fill="#0F172A">tillknuesting/protobuf-go (1-line replace)</text>
+<rect x="724" y="75" width="12" height="12" rx="3" fill="#0D9488"/>
+<text x="741" y="85.5" font-size="11.5" font-weight="600" fill="#0F172A">Std Client → hyperpb-rw Server</text>
+<rect x="934" y="75" width="12" height="12" rx="3" fill="#7C3AED"/>
+<text x="951" y="85.5" font-size="11.5" font-weight="600" fill="#0F172A">tillknuesting/hyperpb-go (hyperpb-rw)</text>
+<rect x="24" y="102" width="1172" height="378" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="42" y="128" font-size="15.5" font-weight="700" fill="#0F172A">1. Server-Side Pipeline: CodecV2.Unmarshal → Handler → CodecV2.Marshal (-cpu=1, speedup vs Stock)</text>
+<text x="42" y="146" font-size="11.5" fill="#475569">Isolates server CPU &amp; GC pressure directly controlled by your serialization engine (higher speedup bar = faster)</text>
+<rect x="42" y="160" width="558" height="144" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="56" y="182" font-size="13" font-weight="700" fill="#0F172A">EnrichLog (1.6 KiB)</text>
+<text x="586" y="182" font-size="11" fill="#64748B" text-anchor="end">RMW + 20-entry map</text>
+<text x="146" y="211" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">Stock protobuf</text>
+<rect x="156" y="198" width="28.2" height="17" rx="4" fill="#64748B"/>
+<text x="192.2" y="210.5" font-size="11" font-weight="500" fill="#475569">1.00×  (79.4 µs · 229 allocs)</text>
+<text x="146" y="236" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">vtprotobuf</text>
+<rect x="156" y="223" width="79.0" height="17" rx="4" fill="#D97706"/>
+<text x="243.0" y="235.5" font-size="11" font-weight="500" fill="#475569">2.80×  (28.4 µs · 61 allocs)</text>
+<text x="146" y="261" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">protobuf-fast</text>
+<rect x="156" y="248" width="105.6" height="17" rx="4" fill="#2563EB"/>
+<text x="269.6" y="260.5" font-size="11" font-weight="700" fill="#0F172A">3.74×  (21.2 µs · 8 allocs)</text>
+<text x="146" y="286" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">hyperpb-rw</text>
+<rect x="156" y="273" width="210.0" height="17" rx="4" fill="#7C3AED"/>
+<text x="374.0" y="285.5" font-size="11" font-weight="700" fill="#0F172A">7.44×  (10.7 µs · 1 alloc)</text>
+<rect x="620" y="160" width="558" height="144" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="634" y="182" font-size="13" font-weight="700" fill="#0F172A">IngestOrderBatch (42.7 KiB)</text>
+<text x="1164" y="182" font-size="11" fill="#64748B" text-anchor="end">150 nested orders + maps</text>
+<text x="724" y="211" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">Stock protobuf</text>
+<rect x="734" y="198" width="30.0" height="17" rx="4" fill="#64748B"/>
+<text x="772.0" y="210.5" font-size="11" font-weight="500" fill="#475569">1.00×  (2.34 ms · 7,833 allocs)</text>
+<text x="724" y="236" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">vtprotobuf</text>
+<rect x="734" y="223" width="55.2" height="17" rx="4" fill="#D97706"/>
+<text x="797.2" y="235.5" font-size="11" font-weight="500" fill="#475569">1.84×  (1.27 ms · 5,417 allocs)</text>
+<text x="724" y="261" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">protobuf-fast</text>
+<rect x="734" y="248" width="61.3" height="17" rx="4" fill="#2563EB"/>
+<text x="803.3" y="260.5" font-size="11" font-weight="700" fill="#0F172A">2.04×  (1.14 ms · 1,248 allocs)</text>
+<text x="724" y="286" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">hyperpb-rw</text>
+<rect x="734" y="273" width="203.9" height="17" rx="4" fill="#7C3AED"/>
+<text x="945.9" y="285.5" font-size="11" font-weight="700" fill="#0F172A">6.80×  (344 µs · 1 alloc)</text>
+<rect x="42" y="316" width="558" height="144" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="56" y="338" font-size="13" font-weight="700" fill="#0F172A">IngestTelemetry (35.2 KiB)</text>
+<text x="586" y="338" font-size="11" fill="#64748B" text-anchor="end">6,000 packed numeric points</text>
+<text x="146" y="367" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">Stock protobuf</text>
+<rect x="156" y="354" width="53.3" height="17" rx="4" fill="#64748B"/>
+<text x="217.3" y="366.5" font-size="11" font-weight="500" fill="#475569">1.00×  (163 µs · 9 allocs)</text>
+<text x="146" y="392" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">vtprotobuf</text>
+<rect x="156" y="379" width="51.0" height="17" rx="4" fill="#D97706"/>
+<text x="215.0" y="391.5" font-size="11" font-weight="500" fill="#475569">0.96×  (171 µs · 9 allocs)</text>
+<text x="146" y="417" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">protobuf-fast</text>
+<rect x="156" y="404" width="57.3" height="17" rx="4" fill="#2563EB"/>
+<text x="221.3" y="416.5" font-size="11" font-weight="700" fill="#0F172A">1.07×  (152 µs · 12 allocs)</text>
+<text x="146" y="442" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">hyperpb-rw</text>
+<rect x="156" y="429" width="195.6" height="17" rx="4" fill="#7C3AED"/>
+<text x="359.6" y="441.5" font-size="11" font-weight="700" fill="#0F172A">3.67×  (44.6 µs · 1 alloc)</text>
+<rect x="620" y="316" width="558" height="144" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="634" y="338" font-size="13" font-weight="700" fill="#0F172A">Dispatch200RPCs (200 types)</text>
+<text x="1164" y="338" font-size="11" fill="#64748B" text-anchor="end">Random 200-RPC L1i cache stress</text>
+<text x="724" y="367" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">Stock protobuf</text>
+<rect x="734" y="354" width="43.6" height="17" rx="4" fill="#64748B"/>
+<text x="785.6" y="366.5" font-size="11" font-weight="500" fill="#475569">1.00×  (24.1 µs · 52 allocs)</text>
+<text x="724" y="392" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">vtprotobuf</text>
+<rect x="734" y="379" width="59.1" height="17" rx="4" fill="#D97706"/>
+<text x="801.1" y="391.5" font-size="11" font-weight="500" fill="#475569">1.35×  (17.8 µs · 24 allocs)</text>
+<text x="724" y="417" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">protobuf-fast</text>
+<rect x="734" y="404" width="76.3" height="17" rx="4" fill="#2563EB"/>
+<text x="818.3" y="416.5" font-size="11" font-weight="700" fill="#0F172A">1.75×  (13.8 µs · 15 allocs)</text>
+<text x="724" y="442" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">hyperpb-rw</text>
+<rect x="734" y="429" width="201.3" height="17" rx="4" fill="#7C3AED"/>
+<text x="943.3" y="441.5" font-size="11" font-weight="700" fill="#0F172A">4.61×  (5.23 µs · 2 allocs)</text>
+<rect x="24" y="494" width="1172" height="260" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="42" y="520" font-size="15.5" font-weight="700" fill="#0F172A">2. End-to-End Real HTTP/2 TCP Loopback (google.golang.org/grpc over 127.0.0.1)</text>
+<text x="42" y="538" font-size="11.5" fill="#475569">Includes full gRPC framing, flow control, and kernel TCP loopback — showing Amdahl's Law honestly across payload sizes</text>
+<rect x="42" y="552" width="558" height="186" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="56" y="574" font-size="13" font-weight="700" fill="#0F172A">IngestOrderBatch TCP Latency (lower is better)</text>
+<text x="586" y="574" font-size="11" fill="#64748B" text-anchor="end">42.7 KiB · 150 orders</text>
+<text x="164" y="604" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">Stock protobuf</text>
+<rect x="174" y="590" width="195.0" height="19" rx="4" fill="#64748B"/>
+<text x="377.0" y="603.5" font-size="11" font-weight="500" fill="#475569">4.70 ms  (1.00× · 10,395 allocs)</text>
+<text x="164" y="632" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">StdCli → HyperSrv</text>
+<rect x="174" y="618" width="134.7" height="19" rx="4" fill="#0D9488"/>
+<text x="316.7" y="631.5" font-size="11" font-weight="500" fill="#475569">3.25 ms  (1.45× · 2,562 allocs)</text>
+<text x="164" y="660" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">protobuf-fast</text>
+<rect x="174" y="646" width="119.0" height="19" rx="4" fill="#2563EB"/>
+<text x="301.0" y="659.5" font-size="11" font-weight="500" fill="#475569">2.87 ms  (1.64× · 1,393 allocs)</text>
+<text x="164" y="688" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">vtprotobuf</text>
+<rect x="174" y="674" width="118.2" height="19" rx="4" fill="#D97706"/>
+<text x="300.2" y="687.5" font-size="11" font-weight="500" fill="#475569">2.85 ms  (1.65× · 5,565 allocs)</text>
+<text x="164" y="716" font-size="11.5" font-weight="600" fill="#0F172A" text-anchor="end">hyperpb-rw</text>
+<rect x="174" y="702" width="82.6" height="19" rx="4" fill="#7C3AED"/>
+<text x="264.6" y="715.5" font-size="11" font-weight="700" fill="#0F172A">1.99 ms  (2.36× · 141 allocs)</text>
+<rect x="620" y="552" width="558" height="186" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="634" y="574" font-size="13" font-weight="700" fill="#0F172A">End-to-End TCP Speedup vs Stock (all 4 RPCs)</text>
+<text x="1164" y="574" font-size="11" fill="#64748B" text-anchor="end">higher = faster</text>
+<line x1="662" y1="661.2" x2="1162" y2="661.2" stroke="#94A3B8" stroke-width="1"/>
+<text x="656" y="664.7" font-size="10" fill="#64748B" text-anchor="end">1.0×</text>
+<line x1="662" y1="640.8" x2="1162" y2="640.8" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="656" y="644.3" font-size="10" fill="#64748B" text-anchor="end">1.5×</text>
+<line x1="662" y1="620.5" x2="1162" y2="620.5" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="656" y="624.0" font-size="10" fill="#64748B" text-anchor="end">2.0×</text>
+<line x1="662" y1="600.1" x2="1162" y2="600.1" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+<text x="656" y="603.6" font-size="10" fill="#64748B" text-anchor="end">2.5×</text>
+<rect x="683.2" y="635.2" width="28.0" height="66.8" rx="3" fill="#2563EB"/>
+<text x="697.2" y="631.2" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="middle">1.64×</text>
+<rect x="717.2" y="634.8" width="28.0" height="67.2" rx="3" fill="#D97706"/>
+<text x="731.2" y="630.8" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="middle">1.65×</text>
+<rect x="751.2" y="605.7" width="28.0" height="96.3" rx="3" fill="#7C3AED"/>
+<text x="765.2" y="601.7" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="middle">2.36×</text>
+<text x="731.2" y="722" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">OrderBatch (43K)</text>
+<rect x="805.8" y="660.6" width="28.0" height="41.4" rx="3" fill="#2563EB"/>
+<text x="819.8" y="656.6" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="middle">1.01×</text>
+<rect x="839.8" y="660.7" width="28.0" height="41.3" rx="3" fill="#D97706"/>
+<text x="853.8" y="656.7" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="middle">1.01×</text>
+<rect x="873.8" y="646.6" width="28.0" height="55.4" rx="3" fill="#7C3AED"/>
+<text x="887.8" y="642.6" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="middle">1.36×</text>
+<text x="853.8" y="722" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">Telemetry (35K)</text>
+<rect x="928.2" y="651.0" width="28.0" height="51.0" rx="3" fill="#2563EB"/>
+<text x="942.2" y="647.0" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="middle">1.25×</text>
+<rect x="962.2" y="647.8" width="28.0" height="54.2" rx="3" fill="#D97706"/>
+<text x="976.2" y="643.8" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="middle">1.33×</text>
+<rect x="996.2" y="647.1" width="28.0" height="54.9" rx="3" fill="#7C3AED"/>
+<text x="1010.2" y="643.1" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="middle">1.35×</text>
+<text x="976.2" y="722" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">EnrichLog (1.6K)</text>
+<rect x="1050.8" y="657.3" width="28.0" height="44.7" rx="3" fill="#2563EB"/>
+<text x="1064.8" y="653.3" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="middle">1.10×</text>
+<rect x="1084.8" y="654.9" width="28.0" height="47.1" rx="3" fill="#D97706"/>
+<text x="1098.8" y="650.9" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="middle">1.15×</text>
+<rect x="1118.8" y="657.0" width="28.0" height="45.0" rx="3" fill="#7C3AED"/>
+<text x="1132.8" y="653.0" font-size="9.5" font-weight="700" fill="#0F172A" text-anchor="middle">1.10×</text>
+<text x="1098.8" y="722" font-size="11" font-weight="600" fill="#0F172A" text-anchor="middle">200 RPCs (168B)</text>
+<rect x="24" y="768" width="1172" height="226" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<text x="42" y="794" font-size="15.5" font-weight="700" fill="#0F172A">3. Binary Codegen Footprint (.text) &amp; Heap Pressure on 203-RPC Microservice</text>
+<rect x="42" y="808" width="558" height="170" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="56" y="830" font-size="13" font-weight="700" fill="#0F172A">Compiled .text Code Size (go tool nm -size)</text>
+<text x="586" y="830" font-size="11" fill="#64748B" text-anchor="end">O(N) bloat vs O(1) VM</text>
+<text x="182" y="857" font-size="11" font-weight="600" fill="#0F172A" text-anchor="end">vtprotobuf codegen</text>
+<rect x="192" y="844" width="150.0" height="16" rx="4" fill="#D97706"/>
+<text x="350.0" y="856" font-size="10.5" fill="#475569">2127 KiB  (1045 generated funcs · O(N))</text>
+<text x="182" y="882" font-size="11" font-weight="600" fill="#0F172A" text-anchor="end">hyperpb-rw VM</text>
+<rect x="192" y="869" width="95.7" height="16" rx="4" fill="#7C3AED"/>
+<text x="295.7" y="881" font-size="10.5" fill="#475569">1357 KiB  (shared bytecode VM · O(1))</text>
+<text x="182" y="907" font-size="11" font-weight="600" fill="#0F172A" text-anchor="end">protobuf runtime</text>
+<rect x="192" y="894" width="52.1" height="16" rx="4" fill="#2563EB"/>
+<text x="252.1" y="906" font-size="10.5" fill="#475569">739 KiB  (shared table engine · O(1))</text>
+<text x="182" y="932" font-size="11" font-weight="600" fill="#0F172A" text-anchor="end">google.golang.org/grpc</text>
+<rect x="192" y="919" width="33.9" height="16" rx="4" fill="#94A3B8"/>
+<text x="233.9" y="931" font-size="10.5" fill="#475569">481 KiB  (HTTP/2 + gRPC core)</text>
+<text x="182" y="957" font-size="11" font-weight="600" fill="#0F172A" text-anchor="end">gen/pb (std structs)</text>
+<rect x="192" y="944" width="19.0" height="16" rx="4" fill="#64748B"/>
+<text x="219.0" y="956" font-size="10.5" fill="#475569">269 KiB  (203 RPC descriptors)</text>
+<rect x="620" y="808" width="558" height="170" rx="8" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="634" y="830" font-size="13" font-weight="700" fill="#0F172A">Heap per OrderBatch TCP RPC (lower = less GC)</text>
+<text x="1164" y="830" font-size="11" fill="#64748B" text-anchor="end">25× less heap on hyperpb-rw</text>
+<text x="742" y="857" font-size="11" font-weight="600" fill="#0F172A" text-anchor="end">Stock protobuf</text>
+<rect x="752" y="844" width="195.0" height="16" rx="4" fill="#64748B"/>
+<text x="955.0" y="856" font-size="10.5" font-weight="500" fill="#475569">306 KiB · 10,395 allocs</text>
+<text x="742" y="882" font-size="11" font-weight="600" fill="#0F172A" text-anchor="end">vtprotobuf</text>
+<rect x="752" y="869" width="143.5" height="16" rx="4" fill="#D97706"/>
+<text x="903.5" y="881" font-size="10.5" font-weight="500" fill="#475569">225 KiB (1.4× less · 5,565 allocs)</text>
+<text x="742" y="907" font-size="11" font-weight="600" fill="#0F172A" text-anchor="end">protobuf-fast</text>
+<rect x="752" y="894" width="127.3" height="16" rx="4" fill="#2563EB"/>
+<text x="887.3" y="906" font-size="10.5" font-weight="500" fill="#475569">200 KiB (1.5× less · 1,393 allocs)</text>
+<text x="742" y="932" font-size="11" font-weight="600" fill="#0F172A" text-anchor="end">StdCli → HyperSrv</text>
+<rect x="752" y="919" width="44.4" height="16" rx="4" fill="#0D9488"/>
+<text x="804.4" y="931" font-size="10.5" font-weight="500" fill="#475569">69.5 KiB (4.4× less · 2,562 allocs)</text>
+<text x="742" y="957" font-size="11" font-weight="600" fill="#0F172A" text-anchor="end">hyperpb-rw</text>
+<rect x="752" y="944" width="7.9" height="16" rx="4" fill="#7C3AED"/>
+<text x="767.9" y="956" font-size="10.5" font-weight="700" fill="#0F172A">12.3 KiB (24.8× less · 141 allocs)</text>
+<text x="28" y="1010" font-size="10.5" fill="#64748B">Source: github.com/tillknuesting/grpc-protobuf-perf-demo · Protobuf forks: tillknuesting/protobuf-go &amp; tillknuesting/hyperpb-go</text>
+</svg>

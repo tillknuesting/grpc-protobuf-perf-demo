@@ -1,0 +1,6 @@
+*.test
+*.out
+/server
+/loadgen
+/go.work
+/go.work.sum
