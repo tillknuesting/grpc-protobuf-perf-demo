@@ -22,7 +22,7 @@ Zero code changes; keeps standard generated `*pb.X` structs (`req.Fields["k"] = 
 
 ```go
 // go.mod
-replace google.golang.org/protobuf => github.com/tillknuesting/protobuf-go v0.0.0-20261217141144-1eee9b791df6
+replace google.golang.org/protobuf => github.com/tillknuesting/protobuf-go v1.37.0-rc.1.fast.1
 ```
 
 ### Option 2 — Drop-in typed gRPC handlers with `protoc-gen-go-hyperpb` (GC-safe OR Pooled)
