@@ -2,7 +2,7 @@ module github.com/tillknuesting/grpc-protobuf-perf-demo
 
 go 1.27.4
 
-replace buf.build/go/hyperpb => github.com/tillknuesting/hyperpb-go v0.1.4-0.20261217123012-6260656b87a9
+replace buf.build/go/hyperpb => github.com/tillknuesting/hyperpb-go v0.1.4-0.20261217142141-781109b05ada
 
 require (
 	buf.build/go/hyperpb v0.0.0-00010101000000-000000000000

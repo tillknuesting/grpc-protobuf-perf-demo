@@ -31619,7 +31619,211 @@ const file_enterprise_proto_rawDesc = "" +
 	"\x06region\x18\x0f \x01(\tR\x06region\x1a:\n" +
 	"\fHeadersEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B<Z:github.com/tillknuesting/grpc-protobuf-perf-demo/gen/pb;pbb\x06proto3"
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x012\xe9p\n" +
+	"\x0eGatewayService\x12?\n" +
+	"\tEnrichLog\x12\x18.enterprise.v1.LogRecord\x1a\x18.enterprise.v1.LogRecord\x12O\n" +
+	"\x10IngestOrderBatch\x12\x19.enterprise.v1.OrderBatch\x1a .enterprise.v1.OrderBatchSummary\x12M\n" +
+	"\x0fIngestTelemetry\x12\x1d.enterprise.v1.TelemetryFrame\x1a\x1b.enterprise.v1.TelemetryAck\x12E\n" +
+	"\x0fHandleEntity000\x12\x18.enterprise.v1.Entity000\x1a\x18.enterprise.v1.Entity000\x12E\n" +
+	"\x0fHandleEntity001\x12\x18.enterprise.v1.Entity001\x1a\x18.enterprise.v1.Entity001\x12E\n" +
+	"\x0fHandleEntity002\x12\x18.enterprise.v1.Entity002\x1a\x18.enterprise.v1.Entity002\x12E\n" +
+	"\x0fHandleEntity003\x12\x18.enterprise.v1.Entity003\x1a\x18.enterprise.v1.Entity003\x12E\n" +
+	"\x0fHandleEntity004\x12\x18.enterprise.v1.Entity004\x1a\x18.enterprise.v1.Entity004\x12E\n" +
+	"\x0fHandleEntity005\x12\x18.enterprise.v1.Entity005\x1a\x18.enterprise.v1.Entity005\x12E\n" +
+	"\x0fHandleEntity006\x12\x18.enterprise.v1.Entity006\x1a\x18.enterprise.v1.Entity006\x12E\n" +
+	"\x0fHandleEntity007\x12\x18.enterprise.v1.Entity007\x1a\x18.enterprise.v1.Entity007\x12E\n" +
+	"\x0fHandleEntity008\x12\x18.enterprise.v1.Entity008\x1a\x18.enterprise.v1.Entity008\x12E\n" +
+	"\x0fHandleEntity009\x12\x18.enterprise.v1.Entity009\x1a\x18.enterprise.v1.Entity009\x12E\n" +
+	"\x0fHandleEntity010\x12\x18.enterprise.v1.Entity010\x1a\x18.enterprise.v1.Entity010\x12E\n" +
+	"\x0fHandleEntity011\x12\x18.enterprise.v1.Entity011\x1a\x18.enterprise.v1.Entity011\x12E\n" +
+	"\x0fHandleEntity012\x12\x18.enterprise.v1.Entity012\x1a\x18.enterprise.v1.Entity012\x12E\n" +
+	"\x0fHandleEntity013\x12\x18.enterprise.v1.Entity013\x1a\x18.enterprise.v1.Entity013\x12E\n" +
+	"\x0fHandleEntity014\x12\x18.enterprise.v1.Entity014\x1a\x18.enterprise.v1.Entity014\x12E\n" +
+	"\x0fHandleEntity015\x12\x18.enterprise.v1.Entity015\x1a\x18.enterprise.v1.Entity015\x12E\n" +
+	"\x0fHandleEntity016\x12\x18.enterprise.v1.Entity016\x1a\x18.enterprise.v1.Entity016\x12E\n" +
+	"\x0fHandleEntity017\x12\x18.enterprise.v1.Entity017\x1a\x18.enterprise.v1.Entity017\x12E\n" +
+	"\x0fHandleEntity018\x12\x18.enterprise.v1.Entity018\x1a\x18.enterprise.v1.Entity018\x12E\n" +
+	"\x0fHandleEntity019\x12\x18.enterprise.v1.Entity019\x1a\x18.enterprise.v1.Entity019\x12E\n" +
+	"\x0fHandleEntity020\x12\x18.enterprise.v1.Entity020\x1a\x18.enterprise.v1.Entity020\x12E\n" +
+	"\x0fHandleEntity021\x12\x18.enterprise.v1.Entity021\x1a\x18.enterprise.v1.Entity021\x12E\n" +
+	"\x0fHandleEntity022\x12\x18.enterprise.v1.Entity022\x1a\x18.enterprise.v1.Entity022\x12E\n" +
+	"\x0fHandleEntity023\x12\x18.enterprise.v1.Entity023\x1a\x18.enterprise.v1.Entity023\x12E\n" +
+	"\x0fHandleEntity024\x12\x18.enterprise.v1.Entity024\x1a\x18.enterprise.v1.Entity024\x12E\n" +
+	"\x0fHandleEntity025\x12\x18.enterprise.v1.Entity025\x1a\x18.enterprise.v1.Entity025\x12E\n" +
+	"\x0fHandleEntity026\x12\x18.enterprise.v1.Entity026\x1a\x18.enterprise.v1.Entity026\x12E\n" +
+	"\x0fHandleEntity027\x12\x18.enterprise.v1.Entity027\x1a\x18.enterprise.v1.Entity027\x12E\n" +
+	"\x0fHandleEntity028\x12\x18.enterprise.v1.Entity028\x1a\x18.enterprise.v1.Entity028\x12E\n" +
+	"\x0fHandleEntity029\x12\x18.enterprise.v1.Entity029\x1a\x18.enterprise.v1.Entity029\x12E\n" +
+	"\x0fHandleEntity030\x12\x18.enterprise.v1.Entity030\x1a\x18.enterprise.v1.Entity030\x12E\n" +
+	"\x0fHandleEntity031\x12\x18.enterprise.v1.Entity031\x1a\x18.enterprise.v1.Entity031\x12E\n" +
+	"\x0fHandleEntity032\x12\x18.enterprise.v1.Entity032\x1a\x18.enterprise.v1.Entity032\x12E\n" +
+	"\x0fHandleEntity033\x12\x18.enterprise.v1.Entity033\x1a\x18.enterprise.v1.Entity033\x12E\n" +
+	"\x0fHandleEntity034\x12\x18.enterprise.v1.Entity034\x1a\x18.enterprise.v1.Entity034\x12E\n" +
+	"\x0fHandleEntity035\x12\x18.enterprise.v1.Entity035\x1a\x18.enterprise.v1.Entity035\x12E\n" +
+	"\x0fHandleEntity036\x12\x18.enterprise.v1.Entity036\x1a\x18.enterprise.v1.Entity036\x12E\n" +
+	"\x0fHandleEntity037\x12\x18.enterprise.v1.Entity037\x1a\x18.enterprise.v1.Entity037\x12E\n" +
+	"\x0fHandleEntity038\x12\x18.enterprise.v1.Entity038\x1a\x18.enterprise.v1.Entity038\x12E\n" +
+	"\x0fHandleEntity039\x12\x18.enterprise.v1.Entity039\x1a\x18.enterprise.v1.Entity039\x12E\n" +
+	"\x0fHandleEntity040\x12\x18.enterprise.v1.Entity040\x1a\x18.enterprise.v1.Entity040\x12E\n" +
+	"\x0fHandleEntity041\x12\x18.enterprise.v1.Entity041\x1a\x18.enterprise.v1.Entity041\x12E\n" +
+	"\x0fHandleEntity042\x12\x18.enterprise.v1.Entity042\x1a\x18.enterprise.v1.Entity042\x12E\n" +
+	"\x0fHandleEntity043\x12\x18.enterprise.v1.Entity043\x1a\x18.enterprise.v1.Entity043\x12E\n" +
+	"\x0fHandleEntity044\x12\x18.enterprise.v1.Entity044\x1a\x18.enterprise.v1.Entity044\x12E\n" +
+	"\x0fHandleEntity045\x12\x18.enterprise.v1.Entity045\x1a\x18.enterprise.v1.Entity045\x12E\n" +
+	"\x0fHandleEntity046\x12\x18.enterprise.v1.Entity046\x1a\x18.enterprise.v1.Entity046\x12E\n" +
+	"\x0fHandleEntity047\x12\x18.enterprise.v1.Entity047\x1a\x18.enterprise.v1.Entity047\x12E\n" +
+	"\x0fHandleEntity048\x12\x18.enterprise.v1.Entity048\x1a\x18.enterprise.v1.Entity048\x12E\n" +
+	"\x0fHandleEntity049\x12\x18.enterprise.v1.Entity049\x1a\x18.enterprise.v1.Entity049\x12E\n" +
+	"\x0fHandleEntity050\x12\x18.enterprise.v1.Entity050\x1a\x18.enterprise.v1.Entity050\x12E\n" +
+	"\x0fHandleEntity051\x12\x18.enterprise.v1.Entity051\x1a\x18.enterprise.v1.Entity051\x12E\n" +
+	"\x0fHandleEntity052\x12\x18.enterprise.v1.Entity052\x1a\x18.enterprise.v1.Entity052\x12E\n" +
+	"\x0fHandleEntity053\x12\x18.enterprise.v1.Entity053\x1a\x18.enterprise.v1.Entity053\x12E\n" +
+	"\x0fHandleEntity054\x12\x18.enterprise.v1.Entity054\x1a\x18.enterprise.v1.Entity054\x12E\n" +
+	"\x0fHandleEntity055\x12\x18.enterprise.v1.Entity055\x1a\x18.enterprise.v1.Entity055\x12E\n" +
+	"\x0fHandleEntity056\x12\x18.enterprise.v1.Entity056\x1a\x18.enterprise.v1.Entity056\x12E\n" +
+	"\x0fHandleEntity057\x12\x18.enterprise.v1.Entity057\x1a\x18.enterprise.v1.Entity057\x12E\n" +
+	"\x0fHandleEntity058\x12\x18.enterprise.v1.Entity058\x1a\x18.enterprise.v1.Entity058\x12E\n" +
+	"\x0fHandleEntity059\x12\x18.enterprise.v1.Entity059\x1a\x18.enterprise.v1.Entity059\x12E\n" +
+	"\x0fHandleEntity060\x12\x18.enterprise.v1.Entity060\x1a\x18.enterprise.v1.Entity060\x12E\n" +
+	"\x0fHandleEntity061\x12\x18.enterprise.v1.Entity061\x1a\x18.enterprise.v1.Entity061\x12E\n" +
+	"\x0fHandleEntity062\x12\x18.enterprise.v1.Entity062\x1a\x18.enterprise.v1.Entity062\x12E\n" +
+	"\x0fHandleEntity063\x12\x18.enterprise.v1.Entity063\x1a\x18.enterprise.v1.Entity063\x12E\n" +
+	"\x0fHandleEntity064\x12\x18.enterprise.v1.Entity064\x1a\x18.enterprise.v1.Entity064\x12E\n" +
+	"\x0fHandleEntity065\x12\x18.enterprise.v1.Entity065\x1a\x18.enterprise.v1.Entity065\x12E\n" +
+	"\x0fHandleEntity066\x12\x18.enterprise.v1.Entity066\x1a\x18.enterprise.v1.Entity066\x12E\n" +
+	"\x0fHandleEntity067\x12\x18.enterprise.v1.Entity067\x1a\x18.enterprise.v1.Entity067\x12E\n" +
+	"\x0fHandleEntity068\x12\x18.enterprise.v1.Entity068\x1a\x18.enterprise.v1.Entity068\x12E\n" +
+	"\x0fHandleEntity069\x12\x18.enterprise.v1.Entity069\x1a\x18.enterprise.v1.Entity069\x12E\n" +
+	"\x0fHandleEntity070\x12\x18.enterprise.v1.Entity070\x1a\x18.enterprise.v1.Entity070\x12E\n" +
+	"\x0fHandleEntity071\x12\x18.enterprise.v1.Entity071\x1a\x18.enterprise.v1.Entity071\x12E\n" +
+	"\x0fHandleEntity072\x12\x18.enterprise.v1.Entity072\x1a\x18.enterprise.v1.Entity072\x12E\n" +
+	"\x0fHandleEntity073\x12\x18.enterprise.v1.Entity073\x1a\x18.enterprise.v1.Entity073\x12E\n" +
+	"\x0fHandleEntity074\x12\x18.enterprise.v1.Entity074\x1a\x18.enterprise.v1.Entity074\x12E\n" +
+	"\x0fHandleEntity075\x12\x18.enterprise.v1.Entity075\x1a\x18.enterprise.v1.Entity075\x12E\n" +
+	"\x0fHandleEntity076\x12\x18.enterprise.v1.Entity076\x1a\x18.enterprise.v1.Entity076\x12E\n" +
+	"\x0fHandleEntity077\x12\x18.enterprise.v1.Entity077\x1a\x18.enterprise.v1.Entity077\x12E\n" +
+	"\x0fHandleEntity078\x12\x18.enterprise.v1.Entity078\x1a\x18.enterprise.v1.Entity078\x12E\n" +
+	"\x0fHandleEntity079\x12\x18.enterprise.v1.Entity079\x1a\x18.enterprise.v1.Entity079\x12E\n" +
+	"\x0fHandleEntity080\x12\x18.enterprise.v1.Entity080\x1a\x18.enterprise.v1.Entity080\x12E\n" +
+	"\x0fHandleEntity081\x12\x18.enterprise.v1.Entity081\x1a\x18.enterprise.v1.Entity081\x12E\n" +
+	"\x0fHandleEntity082\x12\x18.enterprise.v1.Entity082\x1a\x18.enterprise.v1.Entity082\x12E\n" +
+	"\x0fHandleEntity083\x12\x18.enterprise.v1.Entity083\x1a\x18.enterprise.v1.Entity083\x12E\n" +
+	"\x0fHandleEntity084\x12\x18.enterprise.v1.Entity084\x1a\x18.enterprise.v1.Entity084\x12E\n" +
+	"\x0fHandleEntity085\x12\x18.enterprise.v1.Entity085\x1a\x18.enterprise.v1.Entity085\x12E\n" +
+	"\x0fHandleEntity086\x12\x18.enterprise.v1.Entity086\x1a\x18.enterprise.v1.Entity086\x12E\n" +
+	"\x0fHandleEntity087\x12\x18.enterprise.v1.Entity087\x1a\x18.enterprise.v1.Entity087\x12E\n" +
+	"\x0fHandleEntity088\x12\x18.enterprise.v1.Entity088\x1a\x18.enterprise.v1.Entity088\x12E\n" +
+	"\x0fHandleEntity089\x12\x18.enterprise.v1.Entity089\x1a\x18.enterprise.v1.Entity089\x12E\n" +
+	"\x0fHandleEntity090\x12\x18.enterprise.v1.Entity090\x1a\x18.enterprise.v1.Entity090\x12E\n" +
+	"\x0fHandleEntity091\x12\x18.enterprise.v1.Entity091\x1a\x18.enterprise.v1.Entity091\x12E\n" +
+	"\x0fHandleEntity092\x12\x18.enterprise.v1.Entity092\x1a\x18.enterprise.v1.Entity092\x12E\n" +
+	"\x0fHandleEntity093\x12\x18.enterprise.v1.Entity093\x1a\x18.enterprise.v1.Entity093\x12E\n" +
+	"\x0fHandleEntity094\x12\x18.enterprise.v1.Entity094\x1a\x18.enterprise.v1.Entity094\x12E\n" +
+	"\x0fHandleEntity095\x12\x18.enterprise.v1.Entity095\x1a\x18.enterprise.v1.Entity095\x12E\n" +
+	"\x0fHandleEntity096\x12\x18.enterprise.v1.Entity096\x1a\x18.enterprise.v1.Entity096\x12E\n" +
+	"\x0fHandleEntity097\x12\x18.enterprise.v1.Entity097\x1a\x18.enterprise.v1.Entity097\x12E\n" +
+	"\x0fHandleEntity098\x12\x18.enterprise.v1.Entity098\x1a\x18.enterprise.v1.Entity098\x12E\n" +
+	"\x0fHandleEntity099\x12\x18.enterprise.v1.Entity099\x1a\x18.enterprise.v1.Entity099\x12E\n" +
+	"\x0fHandleEntity100\x12\x18.enterprise.v1.Entity100\x1a\x18.enterprise.v1.Entity100\x12E\n" +
+	"\x0fHandleEntity101\x12\x18.enterprise.v1.Entity101\x1a\x18.enterprise.v1.Entity101\x12E\n" +
+	"\x0fHandleEntity102\x12\x18.enterprise.v1.Entity102\x1a\x18.enterprise.v1.Entity102\x12E\n" +
+	"\x0fHandleEntity103\x12\x18.enterprise.v1.Entity103\x1a\x18.enterprise.v1.Entity103\x12E\n" +
+	"\x0fHandleEntity104\x12\x18.enterprise.v1.Entity104\x1a\x18.enterprise.v1.Entity104\x12E\n" +
+	"\x0fHandleEntity105\x12\x18.enterprise.v1.Entity105\x1a\x18.enterprise.v1.Entity105\x12E\n" +
+	"\x0fHandleEntity106\x12\x18.enterprise.v1.Entity106\x1a\x18.enterprise.v1.Entity106\x12E\n" +
+	"\x0fHandleEntity107\x12\x18.enterprise.v1.Entity107\x1a\x18.enterprise.v1.Entity107\x12E\n" +
+	"\x0fHandleEntity108\x12\x18.enterprise.v1.Entity108\x1a\x18.enterprise.v1.Entity108\x12E\n" +
+	"\x0fHandleEntity109\x12\x18.enterprise.v1.Entity109\x1a\x18.enterprise.v1.Entity109\x12E\n" +
+	"\x0fHandleEntity110\x12\x18.enterprise.v1.Entity110\x1a\x18.enterprise.v1.Entity110\x12E\n" +
+	"\x0fHandleEntity111\x12\x18.enterprise.v1.Entity111\x1a\x18.enterprise.v1.Entity111\x12E\n" +
+	"\x0fHandleEntity112\x12\x18.enterprise.v1.Entity112\x1a\x18.enterprise.v1.Entity112\x12E\n" +
+	"\x0fHandleEntity113\x12\x18.enterprise.v1.Entity113\x1a\x18.enterprise.v1.Entity113\x12E\n" +
+	"\x0fHandleEntity114\x12\x18.enterprise.v1.Entity114\x1a\x18.enterprise.v1.Entity114\x12E\n" +
+	"\x0fHandleEntity115\x12\x18.enterprise.v1.Entity115\x1a\x18.enterprise.v1.Entity115\x12E\n" +
+	"\x0fHandleEntity116\x12\x18.enterprise.v1.Entity116\x1a\x18.enterprise.v1.Entity116\x12E\n" +
+	"\x0fHandleEntity117\x12\x18.enterprise.v1.Entity117\x1a\x18.enterprise.v1.Entity117\x12E\n" +
+	"\x0fHandleEntity118\x12\x18.enterprise.v1.Entity118\x1a\x18.enterprise.v1.Entity118\x12E\n" +
+	"\x0fHandleEntity119\x12\x18.enterprise.v1.Entity119\x1a\x18.enterprise.v1.Entity119\x12E\n" +
+	"\x0fHandleEntity120\x12\x18.enterprise.v1.Entity120\x1a\x18.enterprise.v1.Entity120\x12E\n" +
+	"\x0fHandleEntity121\x12\x18.enterprise.v1.Entity121\x1a\x18.enterprise.v1.Entity121\x12E\n" +
+	"\x0fHandleEntity122\x12\x18.enterprise.v1.Entity122\x1a\x18.enterprise.v1.Entity122\x12E\n" +
+	"\x0fHandleEntity123\x12\x18.enterprise.v1.Entity123\x1a\x18.enterprise.v1.Entity123\x12E\n" +
+	"\x0fHandleEntity124\x12\x18.enterprise.v1.Entity124\x1a\x18.enterprise.v1.Entity124\x12E\n" +
+	"\x0fHandleEntity125\x12\x18.enterprise.v1.Entity125\x1a\x18.enterprise.v1.Entity125\x12E\n" +
+	"\x0fHandleEntity126\x12\x18.enterprise.v1.Entity126\x1a\x18.enterprise.v1.Entity126\x12E\n" +
+	"\x0fHandleEntity127\x12\x18.enterprise.v1.Entity127\x1a\x18.enterprise.v1.Entity127\x12E\n" +
+	"\x0fHandleEntity128\x12\x18.enterprise.v1.Entity128\x1a\x18.enterprise.v1.Entity128\x12E\n" +
+	"\x0fHandleEntity129\x12\x18.enterprise.v1.Entity129\x1a\x18.enterprise.v1.Entity129\x12E\n" +
+	"\x0fHandleEntity130\x12\x18.enterprise.v1.Entity130\x1a\x18.enterprise.v1.Entity130\x12E\n" +
+	"\x0fHandleEntity131\x12\x18.enterprise.v1.Entity131\x1a\x18.enterprise.v1.Entity131\x12E\n" +
+	"\x0fHandleEntity132\x12\x18.enterprise.v1.Entity132\x1a\x18.enterprise.v1.Entity132\x12E\n" +
+	"\x0fHandleEntity133\x12\x18.enterprise.v1.Entity133\x1a\x18.enterprise.v1.Entity133\x12E\n" +
+	"\x0fHandleEntity134\x12\x18.enterprise.v1.Entity134\x1a\x18.enterprise.v1.Entity134\x12E\n" +
+	"\x0fHandleEntity135\x12\x18.enterprise.v1.Entity135\x1a\x18.enterprise.v1.Entity135\x12E\n" +
+	"\x0fHandleEntity136\x12\x18.enterprise.v1.Entity136\x1a\x18.enterprise.v1.Entity136\x12E\n" +
+	"\x0fHandleEntity137\x12\x18.enterprise.v1.Entity137\x1a\x18.enterprise.v1.Entity137\x12E\n" +
+	"\x0fHandleEntity138\x12\x18.enterprise.v1.Entity138\x1a\x18.enterprise.v1.Entity138\x12E\n" +
+	"\x0fHandleEntity139\x12\x18.enterprise.v1.Entity139\x1a\x18.enterprise.v1.Entity139\x12E\n" +
+	"\x0fHandleEntity140\x12\x18.enterprise.v1.Entity140\x1a\x18.enterprise.v1.Entity140\x12E\n" +
+	"\x0fHandleEntity141\x12\x18.enterprise.v1.Entity141\x1a\x18.enterprise.v1.Entity141\x12E\n" +
+	"\x0fHandleEntity142\x12\x18.enterprise.v1.Entity142\x1a\x18.enterprise.v1.Entity142\x12E\n" +
+	"\x0fHandleEntity143\x12\x18.enterprise.v1.Entity143\x1a\x18.enterprise.v1.Entity143\x12E\n" +
+	"\x0fHandleEntity144\x12\x18.enterprise.v1.Entity144\x1a\x18.enterprise.v1.Entity144\x12E\n" +
+	"\x0fHandleEntity145\x12\x18.enterprise.v1.Entity145\x1a\x18.enterprise.v1.Entity145\x12E\n" +
+	"\x0fHandleEntity146\x12\x18.enterprise.v1.Entity146\x1a\x18.enterprise.v1.Entity146\x12E\n" +
+	"\x0fHandleEntity147\x12\x18.enterprise.v1.Entity147\x1a\x18.enterprise.v1.Entity147\x12E\n" +
+	"\x0fHandleEntity148\x12\x18.enterprise.v1.Entity148\x1a\x18.enterprise.v1.Entity148\x12E\n" +
+	"\x0fHandleEntity149\x12\x18.enterprise.v1.Entity149\x1a\x18.enterprise.v1.Entity149\x12E\n" +
+	"\x0fHandleEntity150\x12\x18.enterprise.v1.Entity150\x1a\x18.enterprise.v1.Entity150\x12E\n" +
+	"\x0fHandleEntity151\x12\x18.enterprise.v1.Entity151\x1a\x18.enterprise.v1.Entity151\x12E\n" +
+	"\x0fHandleEntity152\x12\x18.enterprise.v1.Entity152\x1a\x18.enterprise.v1.Entity152\x12E\n" +
+	"\x0fHandleEntity153\x12\x18.enterprise.v1.Entity153\x1a\x18.enterprise.v1.Entity153\x12E\n" +
+	"\x0fHandleEntity154\x12\x18.enterprise.v1.Entity154\x1a\x18.enterprise.v1.Entity154\x12E\n" +
+	"\x0fHandleEntity155\x12\x18.enterprise.v1.Entity155\x1a\x18.enterprise.v1.Entity155\x12E\n" +
+	"\x0fHandleEntity156\x12\x18.enterprise.v1.Entity156\x1a\x18.enterprise.v1.Entity156\x12E\n" +
+	"\x0fHandleEntity157\x12\x18.enterprise.v1.Entity157\x1a\x18.enterprise.v1.Entity157\x12E\n" +
+	"\x0fHandleEntity158\x12\x18.enterprise.v1.Entity158\x1a\x18.enterprise.v1.Entity158\x12E\n" +
+	"\x0fHandleEntity159\x12\x18.enterprise.v1.Entity159\x1a\x18.enterprise.v1.Entity159\x12E\n" +
+	"\x0fHandleEntity160\x12\x18.enterprise.v1.Entity160\x1a\x18.enterprise.v1.Entity160\x12E\n" +
+	"\x0fHandleEntity161\x12\x18.enterprise.v1.Entity161\x1a\x18.enterprise.v1.Entity161\x12E\n" +
+	"\x0fHandleEntity162\x12\x18.enterprise.v1.Entity162\x1a\x18.enterprise.v1.Entity162\x12E\n" +
+	"\x0fHandleEntity163\x12\x18.enterprise.v1.Entity163\x1a\x18.enterprise.v1.Entity163\x12E\n" +
+	"\x0fHandleEntity164\x12\x18.enterprise.v1.Entity164\x1a\x18.enterprise.v1.Entity164\x12E\n" +
+	"\x0fHandleEntity165\x12\x18.enterprise.v1.Entity165\x1a\x18.enterprise.v1.Entity165\x12E\n" +
+	"\x0fHandleEntity166\x12\x18.enterprise.v1.Entity166\x1a\x18.enterprise.v1.Entity166\x12E\n" +
+	"\x0fHandleEntity167\x12\x18.enterprise.v1.Entity167\x1a\x18.enterprise.v1.Entity167\x12E\n" +
+	"\x0fHandleEntity168\x12\x18.enterprise.v1.Entity168\x1a\x18.enterprise.v1.Entity168\x12E\n" +
+	"\x0fHandleEntity169\x12\x18.enterprise.v1.Entity169\x1a\x18.enterprise.v1.Entity169\x12E\n" +
+	"\x0fHandleEntity170\x12\x18.enterprise.v1.Entity170\x1a\x18.enterprise.v1.Entity170\x12E\n" +
+	"\x0fHandleEntity171\x12\x18.enterprise.v1.Entity171\x1a\x18.enterprise.v1.Entity171\x12E\n" +
+	"\x0fHandleEntity172\x12\x18.enterprise.v1.Entity172\x1a\x18.enterprise.v1.Entity172\x12E\n" +
+	"\x0fHandleEntity173\x12\x18.enterprise.v1.Entity173\x1a\x18.enterprise.v1.Entity173\x12E\n" +
+	"\x0fHandleEntity174\x12\x18.enterprise.v1.Entity174\x1a\x18.enterprise.v1.Entity174\x12E\n" +
+	"\x0fHandleEntity175\x12\x18.enterprise.v1.Entity175\x1a\x18.enterprise.v1.Entity175\x12E\n" +
+	"\x0fHandleEntity176\x12\x18.enterprise.v1.Entity176\x1a\x18.enterprise.v1.Entity176\x12E\n" +
+	"\x0fHandleEntity177\x12\x18.enterprise.v1.Entity177\x1a\x18.enterprise.v1.Entity177\x12E\n" +
+	"\x0fHandleEntity178\x12\x18.enterprise.v1.Entity178\x1a\x18.enterprise.v1.Entity178\x12E\n" +
+	"\x0fHandleEntity179\x12\x18.enterprise.v1.Entity179\x1a\x18.enterprise.v1.Entity179\x12E\n" +
+	"\x0fHandleEntity180\x12\x18.enterprise.v1.Entity180\x1a\x18.enterprise.v1.Entity180\x12E\n" +
+	"\x0fHandleEntity181\x12\x18.enterprise.v1.Entity181\x1a\x18.enterprise.v1.Entity181\x12E\n" +
+	"\x0fHandleEntity182\x12\x18.enterprise.v1.Entity182\x1a\x18.enterprise.v1.Entity182\x12E\n" +
+	"\x0fHandleEntity183\x12\x18.enterprise.v1.Entity183\x1a\x18.enterprise.v1.Entity183\x12E\n" +
+	"\x0fHandleEntity184\x12\x18.enterprise.v1.Entity184\x1a\x18.enterprise.v1.Entity184\x12E\n" +
+	"\x0fHandleEntity185\x12\x18.enterprise.v1.Entity185\x1a\x18.enterprise.v1.Entity185\x12E\n" +
+	"\x0fHandleEntity186\x12\x18.enterprise.v1.Entity186\x1a\x18.enterprise.v1.Entity186\x12E\n" +
+	"\x0fHandleEntity187\x12\x18.enterprise.v1.Entity187\x1a\x18.enterprise.v1.Entity187\x12E\n" +
+	"\x0fHandleEntity188\x12\x18.enterprise.v1.Entity188\x1a\x18.enterprise.v1.Entity188\x12E\n" +
+	"\x0fHandleEntity189\x12\x18.enterprise.v1.Entity189\x1a\x18.enterprise.v1.Entity189\x12E\n" +
+	"\x0fHandleEntity190\x12\x18.enterprise.v1.Entity190\x1a\x18.enterprise.v1.Entity190\x12E\n" +
+	"\x0fHandleEntity191\x12\x18.enterprise.v1.Entity191\x1a\x18.enterprise.v1.Entity191\x12E\n" +
+	"\x0fHandleEntity192\x12\x18.enterprise.v1.Entity192\x1a\x18.enterprise.v1.Entity192\x12E\n" +
+	"\x0fHandleEntity193\x12\x18.enterprise.v1.Entity193\x1a\x18.enterprise.v1.Entity193\x12E\n" +
+	"\x0fHandleEntity194\x12\x18.enterprise.v1.Entity194\x1a\x18.enterprise.v1.Entity194\x12E\n" +
+	"\x0fHandleEntity195\x12\x18.enterprise.v1.Entity195\x1a\x18.enterprise.v1.Entity195\x12E\n" +
+	"\x0fHandleEntity196\x12\x18.enterprise.v1.Entity196\x1a\x18.enterprise.v1.Entity196\x12E\n" +
+	"\x0fHandleEntity197\x12\x18.enterprise.v1.Entity197\x1a\x18.enterprise.v1.Entity197\x12E\n" +
+	"\x0fHandleEntity198\x12\x18.enterprise.v1.Entity198\x1a\x18.enterprise.v1.Entity198\x12E\n" +
+	"\x0fHandleEntity199\x12\x18.enterprise.v1.Entity199\x1a\x18.enterprise.v1.Entity199B<Z:github.com/tillknuesting/grpc-protobuf-perf-demo/gen/pb;pbb\x06proto3"
 
 var (
 	file_enterprise_proto_rawDescOnce sync.Once
@@ -32256,8 +32460,414 @@ var file_enterprise_proto_depIdxs = []int32{
 	409, // 204: enterprise.v1.Entity197.headers:type_name -> enterprise.v1.Entity197.HeadersEntry
 	410, // 205: enterprise.v1.Entity198.headers:type_name -> enterprise.v1.Entity198.HeadersEntry
 	411, // 206: enterprise.v1.Entity199.headers:type_name -> enterprise.v1.Entity199.HeadersEntry
-	207, // [207:207] is the sub-list for method output_type
-	207, // [207:207] is the sub-list for method input_type
+	0,   // 207: enterprise.v1.GatewayService.EnrichLog:input_type -> enterprise.v1.LogRecord
+	5,   // 208: enterprise.v1.GatewayService.IngestOrderBatch:input_type -> enterprise.v1.OrderBatch
+	7,   // 209: enterprise.v1.GatewayService.IngestTelemetry:input_type -> enterprise.v1.TelemetryFrame
+	9,   // 210: enterprise.v1.GatewayService.HandleEntity000:input_type -> enterprise.v1.Entity000
+	10,  // 211: enterprise.v1.GatewayService.HandleEntity001:input_type -> enterprise.v1.Entity001
+	11,  // 212: enterprise.v1.GatewayService.HandleEntity002:input_type -> enterprise.v1.Entity002
+	12,  // 213: enterprise.v1.GatewayService.HandleEntity003:input_type -> enterprise.v1.Entity003
+	13,  // 214: enterprise.v1.GatewayService.HandleEntity004:input_type -> enterprise.v1.Entity004
+	14,  // 215: enterprise.v1.GatewayService.HandleEntity005:input_type -> enterprise.v1.Entity005
+	15,  // 216: enterprise.v1.GatewayService.HandleEntity006:input_type -> enterprise.v1.Entity006
+	16,  // 217: enterprise.v1.GatewayService.HandleEntity007:input_type -> enterprise.v1.Entity007
+	17,  // 218: enterprise.v1.GatewayService.HandleEntity008:input_type -> enterprise.v1.Entity008
+	18,  // 219: enterprise.v1.GatewayService.HandleEntity009:input_type -> enterprise.v1.Entity009
+	19,  // 220: enterprise.v1.GatewayService.HandleEntity010:input_type -> enterprise.v1.Entity010
+	20,  // 221: enterprise.v1.GatewayService.HandleEntity011:input_type -> enterprise.v1.Entity011
+	21,  // 222: enterprise.v1.GatewayService.HandleEntity012:input_type -> enterprise.v1.Entity012
+	22,  // 223: enterprise.v1.GatewayService.HandleEntity013:input_type -> enterprise.v1.Entity013
+	23,  // 224: enterprise.v1.GatewayService.HandleEntity014:input_type -> enterprise.v1.Entity014
+	24,  // 225: enterprise.v1.GatewayService.HandleEntity015:input_type -> enterprise.v1.Entity015
+	25,  // 226: enterprise.v1.GatewayService.HandleEntity016:input_type -> enterprise.v1.Entity016
+	26,  // 227: enterprise.v1.GatewayService.HandleEntity017:input_type -> enterprise.v1.Entity017
+	27,  // 228: enterprise.v1.GatewayService.HandleEntity018:input_type -> enterprise.v1.Entity018
+	28,  // 229: enterprise.v1.GatewayService.HandleEntity019:input_type -> enterprise.v1.Entity019
+	29,  // 230: enterprise.v1.GatewayService.HandleEntity020:input_type -> enterprise.v1.Entity020
+	30,  // 231: enterprise.v1.GatewayService.HandleEntity021:input_type -> enterprise.v1.Entity021
+	31,  // 232: enterprise.v1.GatewayService.HandleEntity022:input_type -> enterprise.v1.Entity022
+	32,  // 233: enterprise.v1.GatewayService.HandleEntity023:input_type -> enterprise.v1.Entity023
+	33,  // 234: enterprise.v1.GatewayService.HandleEntity024:input_type -> enterprise.v1.Entity024
+	34,  // 235: enterprise.v1.GatewayService.HandleEntity025:input_type -> enterprise.v1.Entity025
+	35,  // 236: enterprise.v1.GatewayService.HandleEntity026:input_type -> enterprise.v1.Entity026
+	36,  // 237: enterprise.v1.GatewayService.HandleEntity027:input_type -> enterprise.v1.Entity027
+	37,  // 238: enterprise.v1.GatewayService.HandleEntity028:input_type -> enterprise.v1.Entity028
+	38,  // 239: enterprise.v1.GatewayService.HandleEntity029:input_type -> enterprise.v1.Entity029
+	39,  // 240: enterprise.v1.GatewayService.HandleEntity030:input_type -> enterprise.v1.Entity030
+	40,  // 241: enterprise.v1.GatewayService.HandleEntity031:input_type -> enterprise.v1.Entity031
+	41,  // 242: enterprise.v1.GatewayService.HandleEntity032:input_type -> enterprise.v1.Entity032
+	42,  // 243: enterprise.v1.GatewayService.HandleEntity033:input_type -> enterprise.v1.Entity033
+	43,  // 244: enterprise.v1.GatewayService.HandleEntity034:input_type -> enterprise.v1.Entity034
+	44,  // 245: enterprise.v1.GatewayService.HandleEntity035:input_type -> enterprise.v1.Entity035
+	45,  // 246: enterprise.v1.GatewayService.HandleEntity036:input_type -> enterprise.v1.Entity036
+	46,  // 247: enterprise.v1.GatewayService.HandleEntity037:input_type -> enterprise.v1.Entity037
+	47,  // 248: enterprise.v1.GatewayService.HandleEntity038:input_type -> enterprise.v1.Entity038
+	48,  // 249: enterprise.v1.GatewayService.HandleEntity039:input_type -> enterprise.v1.Entity039
+	49,  // 250: enterprise.v1.GatewayService.HandleEntity040:input_type -> enterprise.v1.Entity040
+	50,  // 251: enterprise.v1.GatewayService.HandleEntity041:input_type -> enterprise.v1.Entity041
+	51,  // 252: enterprise.v1.GatewayService.HandleEntity042:input_type -> enterprise.v1.Entity042
+	52,  // 253: enterprise.v1.GatewayService.HandleEntity043:input_type -> enterprise.v1.Entity043
+	53,  // 254: enterprise.v1.GatewayService.HandleEntity044:input_type -> enterprise.v1.Entity044
+	54,  // 255: enterprise.v1.GatewayService.HandleEntity045:input_type -> enterprise.v1.Entity045
+	55,  // 256: enterprise.v1.GatewayService.HandleEntity046:input_type -> enterprise.v1.Entity046
+	56,  // 257: enterprise.v1.GatewayService.HandleEntity047:input_type -> enterprise.v1.Entity047
+	57,  // 258: enterprise.v1.GatewayService.HandleEntity048:input_type -> enterprise.v1.Entity048
+	58,  // 259: enterprise.v1.GatewayService.HandleEntity049:input_type -> enterprise.v1.Entity049
+	59,  // 260: enterprise.v1.GatewayService.HandleEntity050:input_type -> enterprise.v1.Entity050
+	60,  // 261: enterprise.v1.GatewayService.HandleEntity051:input_type -> enterprise.v1.Entity051
+	61,  // 262: enterprise.v1.GatewayService.HandleEntity052:input_type -> enterprise.v1.Entity052
+	62,  // 263: enterprise.v1.GatewayService.HandleEntity053:input_type -> enterprise.v1.Entity053
+	63,  // 264: enterprise.v1.GatewayService.HandleEntity054:input_type -> enterprise.v1.Entity054
+	64,  // 265: enterprise.v1.GatewayService.HandleEntity055:input_type -> enterprise.v1.Entity055
+	65,  // 266: enterprise.v1.GatewayService.HandleEntity056:input_type -> enterprise.v1.Entity056
+	66,  // 267: enterprise.v1.GatewayService.HandleEntity057:input_type -> enterprise.v1.Entity057
+	67,  // 268: enterprise.v1.GatewayService.HandleEntity058:input_type -> enterprise.v1.Entity058
+	68,  // 269: enterprise.v1.GatewayService.HandleEntity059:input_type -> enterprise.v1.Entity059
+	69,  // 270: enterprise.v1.GatewayService.HandleEntity060:input_type -> enterprise.v1.Entity060
+	70,  // 271: enterprise.v1.GatewayService.HandleEntity061:input_type -> enterprise.v1.Entity061
+	71,  // 272: enterprise.v1.GatewayService.HandleEntity062:input_type -> enterprise.v1.Entity062
+	72,  // 273: enterprise.v1.GatewayService.HandleEntity063:input_type -> enterprise.v1.Entity063
+	73,  // 274: enterprise.v1.GatewayService.HandleEntity064:input_type -> enterprise.v1.Entity064
+	74,  // 275: enterprise.v1.GatewayService.HandleEntity065:input_type -> enterprise.v1.Entity065
+	75,  // 276: enterprise.v1.GatewayService.HandleEntity066:input_type -> enterprise.v1.Entity066
+	76,  // 277: enterprise.v1.GatewayService.HandleEntity067:input_type -> enterprise.v1.Entity067
+	77,  // 278: enterprise.v1.GatewayService.HandleEntity068:input_type -> enterprise.v1.Entity068
+	78,  // 279: enterprise.v1.GatewayService.HandleEntity069:input_type -> enterprise.v1.Entity069
+	79,  // 280: enterprise.v1.GatewayService.HandleEntity070:input_type -> enterprise.v1.Entity070
+	80,  // 281: enterprise.v1.GatewayService.HandleEntity071:input_type -> enterprise.v1.Entity071
+	81,  // 282: enterprise.v1.GatewayService.HandleEntity072:input_type -> enterprise.v1.Entity072
+	82,  // 283: enterprise.v1.GatewayService.HandleEntity073:input_type -> enterprise.v1.Entity073
+	83,  // 284: enterprise.v1.GatewayService.HandleEntity074:input_type -> enterprise.v1.Entity074
+	84,  // 285: enterprise.v1.GatewayService.HandleEntity075:input_type -> enterprise.v1.Entity075
+	85,  // 286: enterprise.v1.GatewayService.HandleEntity076:input_type -> enterprise.v1.Entity076
+	86,  // 287: enterprise.v1.GatewayService.HandleEntity077:input_type -> enterprise.v1.Entity077
+	87,  // 288: enterprise.v1.GatewayService.HandleEntity078:input_type -> enterprise.v1.Entity078
+	88,  // 289: enterprise.v1.GatewayService.HandleEntity079:input_type -> enterprise.v1.Entity079
+	89,  // 290: enterprise.v1.GatewayService.HandleEntity080:input_type -> enterprise.v1.Entity080
+	90,  // 291: enterprise.v1.GatewayService.HandleEntity081:input_type -> enterprise.v1.Entity081
+	91,  // 292: enterprise.v1.GatewayService.HandleEntity082:input_type -> enterprise.v1.Entity082
+	92,  // 293: enterprise.v1.GatewayService.HandleEntity083:input_type -> enterprise.v1.Entity083
+	93,  // 294: enterprise.v1.GatewayService.HandleEntity084:input_type -> enterprise.v1.Entity084
+	94,  // 295: enterprise.v1.GatewayService.HandleEntity085:input_type -> enterprise.v1.Entity085
+	95,  // 296: enterprise.v1.GatewayService.HandleEntity086:input_type -> enterprise.v1.Entity086
+	96,  // 297: enterprise.v1.GatewayService.HandleEntity087:input_type -> enterprise.v1.Entity087
+	97,  // 298: enterprise.v1.GatewayService.HandleEntity088:input_type -> enterprise.v1.Entity088
+	98,  // 299: enterprise.v1.GatewayService.HandleEntity089:input_type -> enterprise.v1.Entity089
+	99,  // 300: enterprise.v1.GatewayService.HandleEntity090:input_type -> enterprise.v1.Entity090
+	100, // 301: enterprise.v1.GatewayService.HandleEntity091:input_type -> enterprise.v1.Entity091
+	101, // 302: enterprise.v1.GatewayService.HandleEntity092:input_type -> enterprise.v1.Entity092
+	102, // 303: enterprise.v1.GatewayService.HandleEntity093:input_type -> enterprise.v1.Entity093
+	103, // 304: enterprise.v1.GatewayService.HandleEntity094:input_type -> enterprise.v1.Entity094
+	104, // 305: enterprise.v1.GatewayService.HandleEntity095:input_type -> enterprise.v1.Entity095
+	105, // 306: enterprise.v1.GatewayService.HandleEntity096:input_type -> enterprise.v1.Entity096
+	106, // 307: enterprise.v1.GatewayService.HandleEntity097:input_type -> enterprise.v1.Entity097
+	107, // 308: enterprise.v1.GatewayService.HandleEntity098:input_type -> enterprise.v1.Entity098
+	108, // 309: enterprise.v1.GatewayService.HandleEntity099:input_type -> enterprise.v1.Entity099
+	109, // 310: enterprise.v1.GatewayService.HandleEntity100:input_type -> enterprise.v1.Entity100
+	110, // 311: enterprise.v1.GatewayService.HandleEntity101:input_type -> enterprise.v1.Entity101
+	111, // 312: enterprise.v1.GatewayService.HandleEntity102:input_type -> enterprise.v1.Entity102
+	112, // 313: enterprise.v1.GatewayService.HandleEntity103:input_type -> enterprise.v1.Entity103
+	113, // 314: enterprise.v1.GatewayService.HandleEntity104:input_type -> enterprise.v1.Entity104
+	114, // 315: enterprise.v1.GatewayService.HandleEntity105:input_type -> enterprise.v1.Entity105
+	115, // 316: enterprise.v1.GatewayService.HandleEntity106:input_type -> enterprise.v1.Entity106
+	116, // 317: enterprise.v1.GatewayService.HandleEntity107:input_type -> enterprise.v1.Entity107
+	117, // 318: enterprise.v1.GatewayService.HandleEntity108:input_type -> enterprise.v1.Entity108
+	118, // 319: enterprise.v1.GatewayService.HandleEntity109:input_type -> enterprise.v1.Entity109
+	119, // 320: enterprise.v1.GatewayService.HandleEntity110:input_type -> enterprise.v1.Entity110
+	120, // 321: enterprise.v1.GatewayService.HandleEntity111:input_type -> enterprise.v1.Entity111
+	121, // 322: enterprise.v1.GatewayService.HandleEntity112:input_type -> enterprise.v1.Entity112
+	122, // 323: enterprise.v1.GatewayService.HandleEntity113:input_type -> enterprise.v1.Entity113
+	123, // 324: enterprise.v1.GatewayService.HandleEntity114:input_type -> enterprise.v1.Entity114
+	124, // 325: enterprise.v1.GatewayService.HandleEntity115:input_type -> enterprise.v1.Entity115
+	125, // 326: enterprise.v1.GatewayService.HandleEntity116:input_type -> enterprise.v1.Entity116
+	126, // 327: enterprise.v1.GatewayService.HandleEntity117:input_type -> enterprise.v1.Entity117
+	127, // 328: enterprise.v1.GatewayService.HandleEntity118:input_type -> enterprise.v1.Entity118
+	128, // 329: enterprise.v1.GatewayService.HandleEntity119:input_type -> enterprise.v1.Entity119
+	129, // 330: enterprise.v1.GatewayService.HandleEntity120:input_type -> enterprise.v1.Entity120
+	130, // 331: enterprise.v1.GatewayService.HandleEntity121:input_type -> enterprise.v1.Entity121
+	131, // 332: enterprise.v1.GatewayService.HandleEntity122:input_type -> enterprise.v1.Entity122
+	132, // 333: enterprise.v1.GatewayService.HandleEntity123:input_type -> enterprise.v1.Entity123
+	133, // 334: enterprise.v1.GatewayService.HandleEntity124:input_type -> enterprise.v1.Entity124
+	134, // 335: enterprise.v1.GatewayService.HandleEntity125:input_type -> enterprise.v1.Entity125
+	135, // 336: enterprise.v1.GatewayService.HandleEntity126:input_type -> enterprise.v1.Entity126
+	136, // 337: enterprise.v1.GatewayService.HandleEntity127:input_type -> enterprise.v1.Entity127
+	137, // 338: enterprise.v1.GatewayService.HandleEntity128:input_type -> enterprise.v1.Entity128
+	138, // 339: enterprise.v1.GatewayService.HandleEntity129:input_type -> enterprise.v1.Entity129
+	139, // 340: enterprise.v1.GatewayService.HandleEntity130:input_type -> enterprise.v1.Entity130
+	140, // 341: enterprise.v1.GatewayService.HandleEntity131:input_type -> enterprise.v1.Entity131
+	141, // 342: enterprise.v1.GatewayService.HandleEntity132:input_type -> enterprise.v1.Entity132
+	142, // 343: enterprise.v1.GatewayService.HandleEntity133:input_type -> enterprise.v1.Entity133
+	143, // 344: enterprise.v1.GatewayService.HandleEntity134:input_type -> enterprise.v1.Entity134
+	144, // 345: enterprise.v1.GatewayService.HandleEntity135:input_type -> enterprise.v1.Entity135
+	145, // 346: enterprise.v1.GatewayService.HandleEntity136:input_type -> enterprise.v1.Entity136
+	146, // 347: enterprise.v1.GatewayService.HandleEntity137:input_type -> enterprise.v1.Entity137
+	147, // 348: enterprise.v1.GatewayService.HandleEntity138:input_type -> enterprise.v1.Entity138
+	148, // 349: enterprise.v1.GatewayService.HandleEntity139:input_type -> enterprise.v1.Entity139
+	149, // 350: enterprise.v1.GatewayService.HandleEntity140:input_type -> enterprise.v1.Entity140
+	150, // 351: enterprise.v1.GatewayService.HandleEntity141:input_type -> enterprise.v1.Entity141
+	151, // 352: enterprise.v1.GatewayService.HandleEntity142:input_type -> enterprise.v1.Entity142
+	152, // 353: enterprise.v1.GatewayService.HandleEntity143:input_type -> enterprise.v1.Entity143
+	153, // 354: enterprise.v1.GatewayService.HandleEntity144:input_type -> enterprise.v1.Entity144
+	154, // 355: enterprise.v1.GatewayService.HandleEntity145:input_type -> enterprise.v1.Entity145
+	155, // 356: enterprise.v1.GatewayService.HandleEntity146:input_type -> enterprise.v1.Entity146
+	156, // 357: enterprise.v1.GatewayService.HandleEntity147:input_type -> enterprise.v1.Entity147
+	157, // 358: enterprise.v1.GatewayService.HandleEntity148:input_type -> enterprise.v1.Entity148
+	158, // 359: enterprise.v1.GatewayService.HandleEntity149:input_type -> enterprise.v1.Entity149
+	159, // 360: enterprise.v1.GatewayService.HandleEntity150:input_type -> enterprise.v1.Entity150
+	160, // 361: enterprise.v1.GatewayService.HandleEntity151:input_type -> enterprise.v1.Entity151
+	161, // 362: enterprise.v1.GatewayService.HandleEntity152:input_type -> enterprise.v1.Entity152
+	162, // 363: enterprise.v1.GatewayService.HandleEntity153:input_type -> enterprise.v1.Entity153
+	163, // 364: enterprise.v1.GatewayService.HandleEntity154:input_type -> enterprise.v1.Entity154
+	164, // 365: enterprise.v1.GatewayService.HandleEntity155:input_type -> enterprise.v1.Entity155
+	165, // 366: enterprise.v1.GatewayService.HandleEntity156:input_type -> enterprise.v1.Entity156
+	166, // 367: enterprise.v1.GatewayService.HandleEntity157:input_type -> enterprise.v1.Entity157
+	167, // 368: enterprise.v1.GatewayService.HandleEntity158:input_type -> enterprise.v1.Entity158
+	168, // 369: enterprise.v1.GatewayService.HandleEntity159:input_type -> enterprise.v1.Entity159
+	169, // 370: enterprise.v1.GatewayService.HandleEntity160:input_type -> enterprise.v1.Entity160
+	170, // 371: enterprise.v1.GatewayService.HandleEntity161:input_type -> enterprise.v1.Entity161
+	171, // 372: enterprise.v1.GatewayService.HandleEntity162:input_type -> enterprise.v1.Entity162
+	172, // 373: enterprise.v1.GatewayService.HandleEntity163:input_type -> enterprise.v1.Entity163
+	173, // 374: enterprise.v1.GatewayService.HandleEntity164:input_type -> enterprise.v1.Entity164
+	174, // 375: enterprise.v1.GatewayService.HandleEntity165:input_type -> enterprise.v1.Entity165
+	175, // 376: enterprise.v1.GatewayService.HandleEntity166:input_type -> enterprise.v1.Entity166
+	176, // 377: enterprise.v1.GatewayService.HandleEntity167:input_type -> enterprise.v1.Entity167
+	177, // 378: enterprise.v1.GatewayService.HandleEntity168:input_type -> enterprise.v1.Entity168
+	178, // 379: enterprise.v1.GatewayService.HandleEntity169:input_type -> enterprise.v1.Entity169
+	179, // 380: enterprise.v1.GatewayService.HandleEntity170:input_type -> enterprise.v1.Entity170
+	180, // 381: enterprise.v1.GatewayService.HandleEntity171:input_type -> enterprise.v1.Entity171
+	181, // 382: enterprise.v1.GatewayService.HandleEntity172:input_type -> enterprise.v1.Entity172
+	182, // 383: enterprise.v1.GatewayService.HandleEntity173:input_type -> enterprise.v1.Entity173
+	183, // 384: enterprise.v1.GatewayService.HandleEntity174:input_type -> enterprise.v1.Entity174
+	184, // 385: enterprise.v1.GatewayService.HandleEntity175:input_type -> enterprise.v1.Entity175
+	185, // 386: enterprise.v1.GatewayService.HandleEntity176:input_type -> enterprise.v1.Entity176
+	186, // 387: enterprise.v1.GatewayService.HandleEntity177:input_type -> enterprise.v1.Entity177
+	187, // 388: enterprise.v1.GatewayService.HandleEntity178:input_type -> enterprise.v1.Entity178
+	188, // 389: enterprise.v1.GatewayService.HandleEntity179:input_type -> enterprise.v1.Entity179
+	189, // 390: enterprise.v1.GatewayService.HandleEntity180:input_type -> enterprise.v1.Entity180
+	190, // 391: enterprise.v1.GatewayService.HandleEntity181:input_type -> enterprise.v1.Entity181
+	191, // 392: enterprise.v1.GatewayService.HandleEntity182:input_type -> enterprise.v1.Entity182
+	192, // 393: enterprise.v1.GatewayService.HandleEntity183:input_type -> enterprise.v1.Entity183
+	193, // 394: enterprise.v1.GatewayService.HandleEntity184:input_type -> enterprise.v1.Entity184
+	194, // 395: enterprise.v1.GatewayService.HandleEntity185:input_type -> enterprise.v1.Entity185
+	195, // 396: enterprise.v1.GatewayService.HandleEntity186:input_type -> enterprise.v1.Entity186
+	196, // 397: enterprise.v1.GatewayService.HandleEntity187:input_type -> enterprise.v1.Entity187
+	197, // 398: enterprise.v1.GatewayService.HandleEntity188:input_type -> enterprise.v1.Entity188
+	198, // 399: enterprise.v1.GatewayService.HandleEntity189:input_type -> enterprise.v1.Entity189
+	199, // 400: enterprise.v1.GatewayService.HandleEntity190:input_type -> enterprise.v1.Entity190
+	200, // 401: enterprise.v1.GatewayService.HandleEntity191:input_type -> enterprise.v1.Entity191
+	201, // 402: enterprise.v1.GatewayService.HandleEntity192:input_type -> enterprise.v1.Entity192
+	202, // 403: enterprise.v1.GatewayService.HandleEntity193:input_type -> enterprise.v1.Entity193
+	203, // 404: enterprise.v1.GatewayService.HandleEntity194:input_type -> enterprise.v1.Entity194
+	204, // 405: enterprise.v1.GatewayService.HandleEntity195:input_type -> enterprise.v1.Entity195
+	205, // 406: enterprise.v1.GatewayService.HandleEntity196:input_type -> enterprise.v1.Entity196
+	206, // 407: enterprise.v1.GatewayService.HandleEntity197:input_type -> enterprise.v1.Entity197
+	207, // 408: enterprise.v1.GatewayService.HandleEntity198:input_type -> enterprise.v1.Entity198
+	208, // 409: enterprise.v1.GatewayService.HandleEntity199:input_type -> enterprise.v1.Entity199
+	0,   // 410: enterprise.v1.GatewayService.EnrichLog:output_type -> enterprise.v1.LogRecord
+	6,   // 411: enterprise.v1.GatewayService.IngestOrderBatch:output_type -> enterprise.v1.OrderBatchSummary
+	8,   // 412: enterprise.v1.GatewayService.IngestTelemetry:output_type -> enterprise.v1.TelemetryAck
+	9,   // 413: enterprise.v1.GatewayService.HandleEntity000:output_type -> enterprise.v1.Entity000
+	10,  // 414: enterprise.v1.GatewayService.HandleEntity001:output_type -> enterprise.v1.Entity001
+	11,  // 415: enterprise.v1.GatewayService.HandleEntity002:output_type -> enterprise.v1.Entity002
+	12,  // 416: enterprise.v1.GatewayService.HandleEntity003:output_type -> enterprise.v1.Entity003
+	13,  // 417: enterprise.v1.GatewayService.HandleEntity004:output_type -> enterprise.v1.Entity004
+	14,  // 418: enterprise.v1.GatewayService.HandleEntity005:output_type -> enterprise.v1.Entity005
+	15,  // 419: enterprise.v1.GatewayService.HandleEntity006:output_type -> enterprise.v1.Entity006
+	16,  // 420: enterprise.v1.GatewayService.HandleEntity007:output_type -> enterprise.v1.Entity007
+	17,  // 421: enterprise.v1.GatewayService.HandleEntity008:output_type -> enterprise.v1.Entity008
+	18,  // 422: enterprise.v1.GatewayService.HandleEntity009:output_type -> enterprise.v1.Entity009
+	19,  // 423: enterprise.v1.GatewayService.HandleEntity010:output_type -> enterprise.v1.Entity010
+	20,  // 424: enterprise.v1.GatewayService.HandleEntity011:output_type -> enterprise.v1.Entity011
+	21,  // 425: enterprise.v1.GatewayService.HandleEntity012:output_type -> enterprise.v1.Entity012
+	22,  // 426: enterprise.v1.GatewayService.HandleEntity013:output_type -> enterprise.v1.Entity013
+	23,  // 427: enterprise.v1.GatewayService.HandleEntity014:output_type -> enterprise.v1.Entity014
+	24,  // 428: enterprise.v1.GatewayService.HandleEntity015:output_type -> enterprise.v1.Entity015
+	25,  // 429: enterprise.v1.GatewayService.HandleEntity016:output_type -> enterprise.v1.Entity016
+	26,  // 430: enterprise.v1.GatewayService.HandleEntity017:output_type -> enterprise.v1.Entity017
+	27,  // 431: enterprise.v1.GatewayService.HandleEntity018:output_type -> enterprise.v1.Entity018
+	28,  // 432: enterprise.v1.GatewayService.HandleEntity019:output_type -> enterprise.v1.Entity019
+	29,  // 433: enterprise.v1.GatewayService.HandleEntity020:output_type -> enterprise.v1.Entity020
+	30,  // 434: enterprise.v1.GatewayService.HandleEntity021:output_type -> enterprise.v1.Entity021
+	31,  // 435: enterprise.v1.GatewayService.HandleEntity022:output_type -> enterprise.v1.Entity022
+	32,  // 436: enterprise.v1.GatewayService.HandleEntity023:output_type -> enterprise.v1.Entity023
+	33,  // 437: enterprise.v1.GatewayService.HandleEntity024:output_type -> enterprise.v1.Entity024
+	34,  // 438: enterprise.v1.GatewayService.HandleEntity025:output_type -> enterprise.v1.Entity025
+	35,  // 439: enterprise.v1.GatewayService.HandleEntity026:output_type -> enterprise.v1.Entity026
+	36,  // 440: enterprise.v1.GatewayService.HandleEntity027:output_type -> enterprise.v1.Entity027
+	37,  // 441: enterprise.v1.GatewayService.HandleEntity028:output_type -> enterprise.v1.Entity028
+	38,  // 442: enterprise.v1.GatewayService.HandleEntity029:output_type -> enterprise.v1.Entity029
+	39,  // 443: enterprise.v1.GatewayService.HandleEntity030:output_type -> enterprise.v1.Entity030
+	40,  // 444: enterprise.v1.GatewayService.HandleEntity031:output_type -> enterprise.v1.Entity031
+	41,  // 445: enterprise.v1.GatewayService.HandleEntity032:output_type -> enterprise.v1.Entity032
+	42,  // 446: enterprise.v1.GatewayService.HandleEntity033:output_type -> enterprise.v1.Entity033
+	43,  // 447: enterprise.v1.GatewayService.HandleEntity034:output_type -> enterprise.v1.Entity034
+	44,  // 448: enterprise.v1.GatewayService.HandleEntity035:output_type -> enterprise.v1.Entity035
+	45,  // 449: enterprise.v1.GatewayService.HandleEntity036:output_type -> enterprise.v1.Entity036
+	46,  // 450: enterprise.v1.GatewayService.HandleEntity037:output_type -> enterprise.v1.Entity037
+	47,  // 451: enterprise.v1.GatewayService.HandleEntity038:output_type -> enterprise.v1.Entity038
+	48,  // 452: enterprise.v1.GatewayService.HandleEntity039:output_type -> enterprise.v1.Entity039
+	49,  // 453: enterprise.v1.GatewayService.HandleEntity040:output_type -> enterprise.v1.Entity040
+	50,  // 454: enterprise.v1.GatewayService.HandleEntity041:output_type -> enterprise.v1.Entity041
+	51,  // 455: enterprise.v1.GatewayService.HandleEntity042:output_type -> enterprise.v1.Entity042
+	52,  // 456: enterprise.v1.GatewayService.HandleEntity043:output_type -> enterprise.v1.Entity043
+	53,  // 457: enterprise.v1.GatewayService.HandleEntity044:output_type -> enterprise.v1.Entity044
+	54,  // 458: enterprise.v1.GatewayService.HandleEntity045:output_type -> enterprise.v1.Entity045
+	55,  // 459: enterprise.v1.GatewayService.HandleEntity046:output_type -> enterprise.v1.Entity046
+	56,  // 460: enterprise.v1.GatewayService.HandleEntity047:output_type -> enterprise.v1.Entity047
+	57,  // 461: enterprise.v1.GatewayService.HandleEntity048:output_type -> enterprise.v1.Entity048
+	58,  // 462: enterprise.v1.GatewayService.HandleEntity049:output_type -> enterprise.v1.Entity049
+	59,  // 463: enterprise.v1.GatewayService.HandleEntity050:output_type -> enterprise.v1.Entity050
+	60,  // 464: enterprise.v1.GatewayService.HandleEntity051:output_type -> enterprise.v1.Entity051
+	61,  // 465: enterprise.v1.GatewayService.HandleEntity052:output_type -> enterprise.v1.Entity052
+	62,  // 466: enterprise.v1.GatewayService.HandleEntity053:output_type -> enterprise.v1.Entity053
+	63,  // 467: enterprise.v1.GatewayService.HandleEntity054:output_type -> enterprise.v1.Entity054
+	64,  // 468: enterprise.v1.GatewayService.HandleEntity055:output_type -> enterprise.v1.Entity055
+	65,  // 469: enterprise.v1.GatewayService.HandleEntity056:output_type -> enterprise.v1.Entity056
+	66,  // 470: enterprise.v1.GatewayService.HandleEntity057:output_type -> enterprise.v1.Entity057
+	67,  // 471: enterprise.v1.GatewayService.HandleEntity058:output_type -> enterprise.v1.Entity058
+	68,  // 472: enterprise.v1.GatewayService.HandleEntity059:output_type -> enterprise.v1.Entity059
+	69,  // 473: enterprise.v1.GatewayService.HandleEntity060:output_type -> enterprise.v1.Entity060
+	70,  // 474: enterprise.v1.GatewayService.HandleEntity061:output_type -> enterprise.v1.Entity061
+	71,  // 475: enterprise.v1.GatewayService.HandleEntity062:output_type -> enterprise.v1.Entity062
+	72,  // 476: enterprise.v1.GatewayService.HandleEntity063:output_type -> enterprise.v1.Entity063
+	73,  // 477: enterprise.v1.GatewayService.HandleEntity064:output_type -> enterprise.v1.Entity064
+	74,  // 478: enterprise.v1.GatewayService.HandleEntity065:output_type -> enterprise.v1.Entity065
+	75,  // 479: enterprise.v1.GatewayService.HandleEntity066:output_type -> enterprise.v1.Entity066
+	76,  // 480: enterprise.v1.GatewayService.HandleEntity067:output_type -> enterprise.v1.Entity067
+	77,  // 481: enterprise.v1.GatewayService.HandleEntity068:output_type -> enterprise.v1.Entity068
+	78,  // 482: enterprise.v1.GatewayService.HandleEntity069:output_type -> enterprise.v1.Entity069
+	79,  // 483: enterprise.v1.GatewayService.HandleEntity070:output_type -> enterprise.v1.Entity070
+	80,  // 484: enterprise.v1.GatewayService.HandleEntity071:output_type -> enterprise.v1.Entity071
+	81,  // 485: enterprise.v1.GatewayService.HandleEntity072:output_type -> enterprise.v1.Entity072
+	82,  // 486: enterprise.v1.GatewayService.HandleEntity073:output_type -> enterprise.v1.Entity073
+	83,  // 487: enterprise.v1.GatewayService.HandleEntity074:output_type -> enterprise.v1.Entity074
+	84,  // 488: enterprise.v1.GatewayService.HandleEntity075:output_type -> enterprise.v1.Entity075
+	85,  // 489: enterprise.v1.GatewayService.HandleEntity076:output_type -> enterprise.v1.Entity076
+	86,  // 490: enterprise.v1.GatewayService.HandleEntity077:output_type -> enterprise.v1.Entity077
+	87,  // 491: enterprise.v1.GatewayService.HandleEntity078:output_type -> enterprise.v1.Entity078
+	88,  // 492: enterprise.v1.GatewayService.HandleEntity079:output_type -> enterprise.v1.Entity079
+	89,  // 493: enterprise.v1.GatewayService.HandleEntity080:output_type -> enterprise.v1.Entity080
+	90,  // 494: enterprise.v1.GatewayService.HandleEntity081:output_type -> enterprise.v1.Entity081
+	91,  // 495: enterprise.v1.GatewayService.HandleEntity082:output_type -> enterprise.v1.Entity082
+	92,  // 496: enterprise.v1.GatewayService.HandleEntity083:output_type -> enterprise.v1.Entity083
+	93,  // 497: enterprise.v1.GatewayService.HandleEntity084:output_type -> enterprise.v1.Entity084
+	94,  // 498: enterprise.v1.GatewayService.HandleEntity085:output_type -> enterprise.v1.Entity085
+	95,  // 499: enterprise.v1.GatewayService.HandleEntity086:output_type -> enterprise.v1.Entity086
+	96,  // 500: enterprise.v1.GatewayService.HandleEntity087:output_type -> enterprise.v1.Entity087
+	97,  // 501: enterprise.v1.GatewayService.HandleEntity088:output_type -> enterprise.v1.Entity088
+	98,  // 502: enterprise.v1.GatewayService.HandleEntity089:output_type -> enterprise.v1.Entity089
+	99,  // 503: enterprise.v1.GatewayService.HandleEntity090:output_type -> enterprise.v1.Entity090
+	100, // 504: enterprise.v1.GatewayService.HandleEntity091:output_type -> enterprise.v1.Entity091
+	101, // 505: enterprise.v1.GatewayService.HandleEntity092:output_type -> enterprise.v1.Entity092
+	102, // 506: enterprise.v1.GatewayService.HandleEntity093:output_type -> enterprise.v1.Entity093
+	103, // 507: enterprise.v1.GatewayService.HandleEntity094:output_type -> enterprise.v1.Entity094
+	104, // 508: enterprise.v1.GatewayService.HandleEntity095:output_type -> enterprise.v1.Entity095
+	105, // 509: enterprise.v1.GatewayService.HandleEntity096:output_type -> enterprise.v1.Entity096
+	106, // 510: enterprise.v1.GatewayService.HandleEntity097:output_type -> enterprise.v1.Entity097
+	107, // 511: enterprise.v1.GatewayService.HandleEntity098:output_type -> enterprise.v1.Entity098
+	108, // 512: enterprise.v1.GatewayService.HandleEntity099:output_type -> enterprise.v1.Entity099
+	109, // 513: enterprise.v1.GatewayService.HandleEntity100:output_type -> enterprise.v1.Entity100
+	110, // 514: enterprise.v1.GatewayService.HandleEntity101:output_type -> enterprise.v1.Entity101
+	111, // 515: enterprise.v1.GatewayService.HandleEntity102:output_type -> enterprise.v1.Entity102
+	112, // 516: enterprise.v1.GatewayService.HandleEntity103:output_type -> enterprise.v1.Entity103
+	113, // 517: enterprise.v1.GatewayService.HandleEntity104:output_type -> enterprise.v1.Entity104
+	114, // 518: enterprise.v1.GatewayService.HandleEntity105:output_type -> enterprise.v1.Entity105
+	115, // 519: enterprise.v1.GatewayService.HandleEntity106:output_type -> enterprise.v1.Entity106
+	116, // 520: enterprise.v1.GatewayService.HandleEntity107:output_type -> enterprise.v1.Entity107
+	117, // 521: enterprise.v1.GatewayService.HandleEntity108:output_type -> enterprise.v1.Entity108
+	118, // 522: enterprise.v1.GatewayService.HandleEntity109:output_type -> enterprise.v1.Entity109
+	119, // 523: enterprise.v1.GatewayService.HandleEntity110:output_type -> enterprise.v1.Entity110
+	120, // 524: enterprise.v1.GatewayService.HandleEntity111:output_type -> enterprise.v1.Entity111
+	121, // 525: enterprise.v1.GatewayService.HandleEntity112:output_type -> enterprise.v1.Entity112
+	122, // 526: enterprise.v1.GatewayService.HandleEntity113:output_type -> enterprise.v1.Entity113
+	123, // 527: enterprise.v1.GatewayService.HandleEntity114:output_type -> enterprise.v1.Entity114
+	124, // 528: enterprise.v1.GatewayService.HandleEntity115:output_type -> enterprise.v1.Entity115
+	125, // 529: enterprise.v1.GatewayService.HandleEntity116:output_type -> enterprise.v1.Entity116
+	126, // 530: enterprise.v1.GatewayService.HandleEntity117:output_type -> enterprise.v1.Entity117
+	127, // 531: enterprise.v1.GatewayService.HandleEntity118:output_type -> enterprise.v1.Entity118
+	128, // 532: enterprise.v1.GatewayService.HandleEntity119:output_type -> enterprise.v1.Entity119
+	129, // 533: enterprise.v1.GatewayService.HandleEntity120:output_type -> enterprise.v1.Entity120
+	130, // 534: enterprise.v1.GatewayService.HandleEntity121:output_type -> enterprise.v1.Entity121
+	131, // 535: enterprise.v1.GatewayService.HandleEntity122:output_type -> enterprise.v1.Entity122
+	132, // 536: enterprise.v1.GatewayService.HandleEntity123:output_type -> enterprise.v1.Entity123
+	133, // 537: enterprise.v1.GatewayService.HandleEntity124:output_type -> enterprise.v1.Entity124
+	134, // 538: enterprise.v1.GatewayService.HandleEntity125:output_type -> enterprise.v1.Entity125
+	135, // 539: enterprise.v1.GatewayService.HandleEntity126:output_type -> enterprise.v1.Entity126
+	136, // 540: enterprise.v1.GatewayService.HandleEntity127:output_type -> enterprise.v1.Entity127
+	137, // 541: enterprise.v1.GatewayService.HandleEntity128:output_type -> enterprise.v1.Entity128
+	138, // 542: enterprise.v1.GatewayService.HandleEntity129:output_type -> enterprise.v1.Entity129
+	139, // 543: enterprise.v1.GatewayService.HandleEntity130:output_type -> enterprise.v1.Entity130
+	140, // 544: enterprise.v1.GatewayService.HandleEntity131:output_type -> enterprise.v1.Entity131
+	141, // 545: enterprise.v1.GatewayService.HandleEntity132:output_type -> enterprise.v1.Entity132
+	142, // 546: enterprise.v1.GatewayService.HandleEntity133:output_type -> enterprise.v1.Entity133
+	143, // 547: enterprise.v1.GatewayService.HandleEntity134:output_type -> enterprise.v1.Entity134
+	144, // 548: enterprise.v1.GatewayService.HandleEntity135:output_type -> enterprise.v1.Entity135
+	145, // 549: enterprise.v1.GatewayService.HandleEntity136:output_type -> enterprise.v1.Entity136
+	146, // 550: enterprise.v1.GatewayService.HandleEntity137:output_type -> enterprise.v1.Entity137
+	147, // 551: enterprise.v1.GatewayService.HandleEntity138:output_type -> enterprise.v1.Entity138
+	148, // 552: enterprise.v1.GatewayService.HandleEntity139:output_type -> enterprise.v1.Entity139
+	149, // 553: enterprise.v1.GatewayService.HandleEntity140:output_type -> enterprise.v1.Entity140
+	150, // 554: enterprise.v1.GatewayService.HandleEntity141:output_type -> enterprise.v1.Entity141
+	151, // 555: enterprise.v1.GatewayService.HandleEntity142:output_type -> enterprise.v1.Entity142
+	152, // 556: enterprise.v1.GatewayService.HandleEntity143:output_type -> enterprise.v1.Entity143
+	153, // 557: enterprise.v1.GatewayService.HandleEntity144:output_type -> enterprise.v1.Entity144
+	154, // 558: enterprise.v1.GatewayService.HandleEntity145:output_type -> enterprise.v1.Entity145
+	155, // 559: enterprise.v1.GatewayService.HandleEntity146:output_type -> enterprise.v1.Entity146
+	156, // 560: enterprise.v1.GatewayService.HandleEntity147:output_type -> enterprise.v1.Entity147
+	157, // 561: enterprise.v1.GatewayService.HandleEntity148:output_type -> enterprise.v1.Entity148
+	158, // 562: enterprise.v1.GatewayService.HandleEntity149:output_type -> enterprise.v1.Entity149
+	159, // 563: enterprise.v1.GatewayService.HandleEntity150:output_type -> enterprise.v1.Entity150
+	160, // 564: enterprise.v1.GatewayService.HandleEntity151:output_type -> enterprise.v1.Entity151
+	161, // 565: enterprise.v1.GatewayService.HandleEntity152:output_type -> enterprise.v1.Entity152
+	162, // 566: enterprise.v1.GatewayService.HandleEntity153:output_type -> enterprise.v1.Entity153
+	163, // 567: enterprise.v1.GatewayService.HandleEntity154:output_type -> enterprise.v1.Entity154
+	164, // 568: enterprise.v1.GatewayService.HandleEntity155:output_type -> enterprise.v1.Entity155
+	165, // 569: enterprise.v1.GatewayService.HandleEntity156:output_type -> enterprise.v1.Entity156
+	166, // 570: enterprise.v1.GatewayService.HandleEntity157:output_type -> enterprise.v1.Entity157
+	167, // 571: enterprise.v1.GatewayService.HandleEntity158:output_type -> enterprise.v1.Entity158
+	168, // 572: enterprise.v1.GatewayService.HandleEntity159:output_type -> enterprise.v1.Entity159
+	169, // 573: enterprise.v1.GatewayService.HandleEntity160:output_type -> enterprise.v1.Entity160
+	170, // 574: enterprise.v1.GatewayService.HandleEntity161:output_type -> enterprise.v1.Entity161
+	171, // 575: enterprise.v1.GatewayService.HandleEntity162:output_type -> enterprise.v1.Entity162
+	172, // 576: enterprise.v1.GatewayService.HandleEntity163:output_type -> enterprise.v1.Entity163
+	173, // 577: enterprise.v1.GatewayService.HandleEntity164:output_type -> enterprise.v1.Entity164
+	174, // 578: enterprise.v1.GatewayService.HandleEntity165:output_type -> enterprise.v1.Entity165
+	175, // 579: enterprise.v1.GatewayService.HandleEntity166:output_type -> enterprise.v1.Entity166
+	176, // 580: enterprise.v1.GatewayService.HandleEntity167:output_type -> enterprise.v1.Entity167
+	177, // 581: enterprise.v1.GatewayService.HandleEntity168:output_type -> enterprise.v1.Entity168
+	178, // 582: enterprise.v1.GatewayService.HandleEntity169:output_type -> enterprise.v1.Entity169
+	179, // 583: enterprise.v1.GatewayService.HandleEntity170:output_type -> enterprise.v1.Entity170
+	180, // 584: enterprise.v1.GatewayService.HandleEntity171:output_type -> enterprise.v1.Entity171
+	181, // 585: enterprise.v1.GatewayService.HandleEntity172:output_type -> enterprise.v1.Entity172
+	182, // 586: enterprise.v1.GatewayService.HandleEntity173:output_type -> enterprise.v1.Entity173
+	183, // 587: enterprise.v1.GatewayService.HandleEntity174:output_type -> enterprise.v1.Entity174
+	184, // 588: enterprise.v1.GatewayService.HandleEntity175:output_type -> enterprise.v1.Entity175
+	185, // 589: enterprise.v1.GatewayService.HandleEntity176:output_type -> enterprise.v1.Entity176
+	186, // 590: enterprise.v1.GatewayService.HandleEntity177:output_type -> enterprise.v1.Entity177
+	187, // 591: enterprise.v1.GatewayService.HandleEntity178:output_type -> enterprise.v1.Entity178
+	188, // 592: enterprise.v1.GatewayService.HandleEntity179:output_type -> enterprise.v1.Entity179
+	189, // 593: enterprise.v1.GatewayService.HandleEntity180:output_type -> enterprise.v1.Entity180
+	190, // 594: enterprise.v1.GatewayService.HandleEntity181:output_type -> enterprise.v1.Entity181
+	191, // 595: enterprise.v1.GatewayService.HandleEntity182:output_type -> enterprise.v1.Entity182
+	192, // 596: enterprise.v1.GatewayService.HandleEntity183:output_type -> enterprise.v1.Entity183
+	193, // 597: enterprise.v1.GatewayService.HandleEntity184:output_type -> enterprise.v1.Entity184
+	194, // 598: enterprise.v1.GatewayService.HandleEntity185:output_type -> enterprise.v1.Entity185
+	195, // 599: enterprise.v1.GatewayService.HandleEntity186:output_type -> enterprise.v1.Entity186
+	196, // 600: enterprise.v1.GatewayService.HandleEntity187:output_type -> enterprise.v1.Entity187
+	197, // 601: enterprise.v1.GatewayService.HandleEntity188:output_type -> enterprise.v1.Entity188
+	198, // 602: enterprise.v1.GatewayService.HandleEntity189:output_type -> enterprise.v1.Entity189
+	199, // 603: enterprise.v1.GatewayService.HandleEntity190:output_type -> enterprise.v1.Entity190
+	200, // 604: enterprise.v1.GatewayService.HandleEntity191:output_type -> enterprise.v1.Entity191
+	201, // 605: enterprise.v1.GatewayService.HandleEntity192:output_type -> enterprise.v1.Entity192
+	202, // 606: enterprise.v1.GatewayService.HandleEntity193:output_type -> enterprise.v1.Entity193
+	203, // 607: enterprise.v1.GatewayService.HandleEntity194:output_type -> enterprise.v1.Entity194
+	204, // 608: enterprise.v1.GatewayService.HandleEntity195:output_type -> enterprise.v1.Entity195
+	205, // 609: enterprise.v1.GatewayService.HandleEntity196:output_type -> enterprise.v1.Entity196
+	206, // 610: enterprise.v1.GatewayService.HandleEntity197:output_type -> enterprise.v1.Entity197
+	207, // 611: enterprise.v1.GatewayService.HandleEntity198:output_type -> enterprise.v1.Entity198
+	208, // 612: enterprise.v1.GatewayService.HandleEntity199:output_type -> enterprise.v1.Entity199
+	410, // [410:613] is the sub-list for method output_type
+	207, // [207:410] is the sub-list for method input_type
 	207, // [207:207] is the sub-list for extension type_name
 	207, // [207:207] is the sub-list for extension extendee
 	0,   // [0:207] is the sub-list for field type_name
@@ -32276,7 +32886,7 @@ func file_enterprise_proto_init() {
 			NumEnums:      0,
 			NumMessages:   412,
 			NumExtensions: 0,
-			NumServices:   0,
+			NumServices:   1,
 		},
 		GoTypes:           file_enterprise_proto_goTypes,
 		DependencyIndexes: file_enterprise_proto_depIdxs,

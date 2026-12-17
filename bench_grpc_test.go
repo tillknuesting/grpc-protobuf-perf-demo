@@ -7,10 +7,12 @@ import (
 	"math"
 	"math/rand"
 	"net"
+	"runtime"
 	"sync"
 	"testing"
 
 	"buf.build/go/hyperpb"
+	"github.com/tillknuesting/grpc-protobuf-perf-demo/gen/hpb"
 	"github.com/tillknuesting/grpc-protobuf-perf-demo/gen/pb"
 	"github.com/tillknuesting/grpc-protobuf-perf-demo/internal/service"
 	"github.com/tillknuesting/grpc-protobuf-perf-demo/pkg/hypergrpc"
@@ -41,9 +43,11 @@ func getHyperSchema() *service.HyperSchema {
 type engineKind string
 
 const (
-	engineStd   engineKind = "std"
-	engineVT    engineKind = "vt"
-	engineHyper engineKind = "hyperpb"
+	engineStd            engineKind = "std"
+	engineVT             engineKind = "vt"
+	engineHyper          engineKind = "hyperpb"
+	engineHyperGenGC     engineKind = "hypergen_gc"
+	engineHyperGenPooled engineKind = "hypergen_pooled"
 )
 
 type testServer struct {
@@ -136,6 +140,18 @@ func buildGRPCServer(kind engineKind, extraOpts ...grpc.ServerOption) *grpc.Serv
 		srv := grpc.NewServer(opts...)
 		service.NewHyperServer(getHyperSchema()).Register(srv)
 		return srv
+	case engineHyperGenGC:
+		opts = append(opts, grpc.ForceServerCodecV2(hypergrpc.NewCodec()))
+		opts = append(opts, extraOpts...)
+		srv := grpc.NewServer(opts...)
+		service.NewHyperGenServer().RegisterGCSafe(srv)
+		return srv
+	case engineHyperGenPooled:
+		opts = append(opts, grpc.ForceServerCodecV2(hypergrpc.NewCodec()))
+		opts = append(opts, extraOpts...)
+		srv := grpc.NewServer(opts...)
+		service.NewHyperGenServer().RegisterPooled(srv)
+		return srv
 	default:
 		panic("unknown engine: " + string(kind))
 	}
@@ -202,7 +218,7 @@ func TestCrossEngineGRPCInterop(t *testing.T) {
 
 	for _, tr := range transports {
 		t.Run(tr.name, func(t *testing.T) {
-			for _, srvKind := range []engineKind{engineStd, engineVT, engineHyper} {
+			for _, srvKind := range []engineKind{engineStd, engineVT, engineHyper, engineHyperGenGC, engineHyperGenPooled} {
 				t.Run("server_"+string(srvKind), func(t *testing.T) {
 					ts := tr.start(t, srvKind)
 					defer ts.shutdown()
@@ -338,6 +354,101 @@ func TestCrossEngineGRPCInterop(t *testing.T) {
 								return nil
 							}); err != nil {
 								t.Fatal(err)
+							}
+						}
+					})
+
+					// 4. Generated protoc-gen-go-hyperpb typed gRPC client (100% GC-safe default) -> every server engine!
+					t.Run("hypergen_client", func(t *testing.T) {
+						hpb.InitHyperFile_enterprise_proto()
+						cc := ts.dial(t, grpc.WithDefaultCallOptions(grpc.ForceCodecV2(hypergrpc.NewCodec())))
+						defer cc.Close()
+						gcli := hpb.NewGatewayServiceClient(cc)
+
+						// Build typed requests from wire fixtures.
+						rawLog, _ := proto.Marshal(logFixture)
+						gLogReq := hpb.NewLogRecord()
+						if err := gLogReq.Unmarshal(rawLog); err != nil {
+							t.Fatal(err)
+						}
+						gotLog, err := gcli.EnrichLog(ctx, gLogReq)
+						if err != nil {
+							t.Fatalf("hypergen EnrichLog: %v", err)
+						}
+						if gotLog.GetService() != wantLog.Service {
+							t.Fatalf("Service mismatch: want %q got %q", wantLog.Service, gotLog.GetService())
+						}
+						if v, ok := gotLog.GetFields("enriched_by"); !ok || v != "edge-gateway-eu1" {
+							t.Fatalf("Fields[enriched_by] mismatch: %q %v", v, ok)
+						}
+
+						rawOrders, _ := proto.Marshal(orderFixture)
+						gOrderReq := hpb.NewOrderBatch()
+						if err := gOrderReq.Unmarshal(rawOrders); err != nil {
+							t.Fatal(err)
+						}
+						gotSummary, err := gcli.IngestOrderBatch(ctx, gOrderReq)
+						if err != nil {
+							t.Fatalf("hypergen IngestOrderBatch: %v", err)
+						}
+						if gotSummary.GetOrderCount() != wantOrders.OrderCount ||
+							gotSummary.GetItemCount() != wantOrders.ItemCount ||
+							gotSummary.GetTotalCents() != wantOrders.TotalCents {
+							t.Fatalf("hypergen OrderBatchSummary mismatch")
+						}
+
+						rawTel, _ := proto.Marshal(telFixture)
+						gTelReq := hpb.NewTelemetryFrame()
+						if err := gTelReq.Unmarshal(rawTel); err != nil {
+							t.Fatal(err)
+						}
+						gotAck, err := gcli.IngestTelemetry(ctx, gTelReq)
+						if err != nil {
+							t.Fatalf("hypergen IngestTelemetry: %v", err)
+						}
+						if gotAck.GetSampleCount() != wantTel.SampleCount ||
+							math.Abs(gotAck.GetAvgReading()-wantTel.AvgReading) > 1e-12 {
+							t.Fatalf("hypergen TelemetryAck mismatch")
+						}
+
+						// Verify GC-safe retention across multiple RPCs + forced runtime.GC()!
+						entTypes := hpb.EntityHyperTypes()
+						retained := make([]*hpb.LogRecord, 0, 5)
+						for k := 0; k < 5; k++ {
+							r, err := gcli.EnrichLog(ctx, gLogReq)
+							if err != nil {
+								t.Fatal(err)
+							}
+							retained = append(retained, r)
+						}
+						runtime.GC()
+						runtime.GC()
+						for _, r := range retained {
+							if r.GetService() != "checkout-api-v2" {
+								t.Fatalf("retained LogRecord corrupted after GC: %q", r.GetService())
+							}
+						}
+
+						for _, idx := range sampleEntityIdx {
+							rawEnt, _ := proto.Marshal(entityFixtures[idx])
+							hm := hyperpb.NewMessage(entTypes[idx])
+							if err := hm.Unmarshal(rawEnt); err != nil {
+								t.Fatal(err)
+							}
+							gotRaw, err := hpb.HandleEntityByIndex(ctx, gcli, idx, hm)
+							if err != nil {
+								t.Fatalf("hypergen HandleEntity%03d: %v", idx, err)
+							}
+							gotBytes, err := gotRaw.Marshal()
+							if err != nil {
+								t.Fatal(err)
+							}
+							gotPB := pb.EntityFactories[idx]()
+							if err := proto.Unmarshal(gotBytes, gotPB); err != nil {
+								t.Fatal(err)
+							}
+							if !proto.Equal(wantEntities[idx], gotPB) {
+								t.Fatalf("hypergen HandleEntity%03d mismatch", idx)
 							}
 						}
 					})
@@ -485,6 +596,12 @@ func BenchmarkServerPipeline(b *testing.B) {
 	service.NewHyperServer(schema).Register(&hyperReg)
 	hyperCodec := hypergrpc.NewCodec()
 
+	var hyperGenGCReg captureRegistrar
+	service.NewHyperGenServer().RegisterGCSafe(&hyperGenGCReg)
+
+	var hyperGenPooledReg captureRegistrar
+	service.NewHyperGenServer().RegisterPooled(&hyperGenPooledReg)
+
 	engines := []struct {
 		name  string
 		sd    *grpc.ServiceDesc
@@ -493,6 +610,8 @@ func BenchmarkServerPipeline(b *testing.B) {
 	}{
 		{"Std", &pb.GatewayService_ServiceDesc, stdSrv, stdCodec},
 		{"VT", &pb.GatewayService_ServiceDesc, stdSrv, vtCodec},
+		{"HyperGen_GCSafe", hyperGenGCReg.sd, hyperGenGCReg.srv, hyperCodec},
+		{"HyperGen_Pooled", hyperGenPooledReg.sd, hyperGenPooledReg.srv, hyperCodec},
 		{"HyperPB_RW", hyperReg.sd, hyperReg.srv, hyperCodec},
 	}
 
@@ -596,15 +715,37 @@ func runGRPCBenchSuite(b *testing.B, starter func(testing.TB, engineKind, ...grp
 		hEntities[i] = mustHyperFromProto(b, schema.EntityTypes[i], entities[i])
 	}
 
+	// Pre-build hypergen GC-safe typed client requests once.
+	hpb.InitHyperFile_enterprise_proto()
+	gLogReq := hpb.NewLogRecord()
+	rawLog, _ := proto.Marshal(logFixture)
+	_ = gLogReq.Unmarshal(rawLog)
+	gOrderReq := hpb.NewOrderBatch()
+	rawOrd, _ := proto.Marshal(orderFixture)
+	_ = gOrderReq.Unmarshal(rawOrd)
+	gTelReq := hpb.NewTelemetryFrame()
+	rawTel, _ := proto.Marshal(telFixture)
+	_ = gTelReq.Unmarshal(rawTel)
+	gEntTypes := hpb.EntityHyperTypes()
+	gEntities := make([]*hyperpb.Message, pb.NumEntities)
+	for i := 0; i < pb.NumEntities; i++ {
+		rawE, _ := proto.Marshal(entities[i])
+		hm := hyperpb.NewMessage(gEntTypes[i])
+		_ = hm.Unmarshal(rawE)
+		gEntities[i] = hm
+	}
+
 	type benchMode struct {
-		name        string
-		srvKind     engineKind
-		clientKind  engineKind
+		name       string
+		srvKind    engineKind
+		clientKind engineKind
 	}
 	modes := []benchMode{
 		{"Std", engineStd, engineStd},
 		{"VT", engineVT, engineVT},
 		{"StdClient_HyperServer", engineHyper, engineStd},
+		{"HyperGen_GCSafe", engineHyperGenGC, engineHyperGenGC},
+		{"HyperGen_Pooled", engineHyperGenPooled, engineHyper},
 		{"HyperPB_RW", engineHyper, engineHyper},
 	}
 
@@ -613,18 +754,25 @@ func runGRPCBenchSuite(b *testing.B, starter func(testing.TB, engineKind, ...grp
 		cc   *grpc.ClientConn
 		cli  pb.GatewayServiceClient
 		hcli *hypergrpc.Client
+		gcli hpb.GatewayServiceClient
 	}
 	openMode := func(b *testing.B, m benchMode) *setup {
 		ts := starter(b, m.srvKind)
 		var dialOpts []grpc.DialOption
-		if m.clientKind == engineVT {
+		switch m.clientKind {
+		case engineVT:
 			dialOpts = append(dialOpts, grpc.WithDefaultCallOptions(grpc.ForceCodecV2(vtcodec.New())))
+		case engineHyperGenGC:
+			dialOpts = append(dialOpts, grpc.WithDefaultCallOptions(grpc.ForceCodecV2(hypergrpc.NewCodec())))
 		}
 		cc := ts.dial(b, dialOpts...)
 		s := &setup{ts: ts, cc: cc}
-		if m.clientKind == engineHyper {
+		switch m.clientKind {
+		case engineHyper:
 			s.hcli = hypergrpc.NewClient(cc, hypergrpc.NewCodec())
-		} else {
+		case engineHyperGenGC:
+			s.gcli = hpb.NewGatewayServiceClient(cc)
+		default:
 			s.cli = pb.NewGatewayServiceClient(cc)
 		}
 		return s
@@ -640,11 +788,16 @@ func runGRPCBenchSuite(b *testing.B, starter func(testing.TB, engineKind, ...grp
 				s := openMode(b, m)
 				defer closeMode(s)
 				// Warm up connection & pools.
-				if m.clientKind == engineHyper {
+				switch m.clientKind {
+				case engineHyper:
 					if err := s.hcli.InvokePrebuilt(ctx, pb.MethodEnrichLog, hLogReq, schema.LogRecordTy, nil); err != nil {
 						b.Fatal(err)
 					}
-				} else {
+				case engineHyperGenGC:
+					if _, err := s.gcli.EnrichLog(ctx, gLogReq); err != nil {
+						b.Fatal(err)
+					}
+				default:
 					if _, err := s.cli.EnrichLog(ctx, logFixture); err != nil {
 						b.Fatal(err)
 					}
@@ -652,13 +805,20 @@ func runGRPCBenchSuite(b *testing.B, starter func(testing.TB, engineKind, ...grp
 				b.SetBytes(logBytes)
 				b.ReportAllocs()
 				b.ResetTimer()
-				if m.clientKind == engineHyper {
+				switch m.clientKind {
+				case engineHyper:
 					for i := 0; i < b.N; i++ {
 						if err := s.hcli.InvokePrebuilt(ctx, pb.MethodEnrichLog, hLogReq, schema.LogRecordTy, nil); err != nil {
 							b.Fatal(err)
 						}
 					}
-				} else {
+				case engineHyperGenGC:
+					for i := 0; i < b.N; i++ {
+						if _, err := s.gcli.EnrichLog(ctx, gLogReq); err != nil {
+							b.Fatal(err)
+						}
+					}
+				default:
 					for i := 0; i < b.N; i++ {
 						if _, err := s.cli.EnrichLog(ctx, logFixture); err != nil {
 							b.Fatal(err)
@@ -674,11 +834,16 @@ func runGRPCBenchSuite(b *testing.B, starter func(testing.TB, engineKind, ...grp
 			b.Run(m.name, func(b *testing.B) {
 				s := openMode(b, m)
 				defer closeMode(s)
-				if m.clientKind == engineHyper {
+				switch m.clientKind {
+				case engineHyper:
 					if err := s.hcli.InvokePrebuilt(ctx, pb.MethodIngestOrderBatch, hOrderReq, schema.OrderBatchSummaryTy, nil); err != nil {
 						b.Fatal(err)
 					}
-				} else {
+				case engineHyperGenGC:
+					if _, err := s.gcli.IngestOrderBatch(ctx, gOrderReq); err != nil {
+						b.Fatal(err)
+					}
+				default:
 					if _, err := s.cli.IngestOrderBatch(ctx, orderFixture); err != nil {
 						b.Fatal(err)
 					}
@@ -686,13 +851,20 @@ func runGRPCBenchSuite(b *testing.B, starter func(testing.TB, engineKind, ...grp
 				b.SetBytes(orderBytes)
 				b.ReportAllocs()
 				b.ResetTimer()
-				if m.clientKind == engineHyper {
+				switch m.clientKind {
+				case engineHyper:
 					for i := 0; i < b.N; i++ {
 						if err := s.hcli.InvokePrebuilt(ctx, pb.MethodIngestOrderBatch, hOrderReq, schema.OrderBatchSummaryTy, nil); err != nil {
 							b.Fatal(err)
 						}
 					}
-				} else {
+				case engineHyperGenGC:
+					for i := 0; i < b.N; i++ {
+						if _, err := s.gcli.IngestOrderBatch(ctx, gOrderReq); err != nil {
+							b.Fatal(err)
+						}
+					}
+				default:
 					for i := 0; i < b.N; i++ {
 						if _, err := s.cli.IngestOrderBatch(ctx, orderFixture); err != nil {
 							b.Fatal(err)
@@ -708,11 +880,16 @@ func runGRPCBenchSuite(b *testing.B, starter func(testing.TB, engineKind, ...grp
 			b.Run(m.name, func(b *testing.B) {
 				s := openMode(b, m)
 				defer closeMode(s)
-				if m.clientKind == engineHyper {
+				switch m.clientKind {
+				case engineHyper:
 					if err := s.hcli.InvokePrebuilt(ctx, pb.MethodIngestTelemetry, hTelReq, schema.TelemetryAckTy, nil); err != nil {
 						b.Fatal(err)
 					}
-				} else {
+				case engineHyperGenGC:
+					if _, err := s.gcli.IngestTelemetry(ctx, gTelReq); err != nil {
+						b.Fatal(err)
+					}
+				default:
 					if _, err := s.cli.IngestTelemetry(ctx, telFixture); err != nil {
 						b.Fatal(err)
 					}
@@ -720,13 +897,20 @@ func runGRPCBenchSuite(b *testing.B, starter func(testing.TB, engineKind, ...grp
 				b.SetBytes(telBytes)
 				b.ReportAllocs()
 				b.ResetTimer()
-				if m.clientKind == engineHyper {
+				switch m.clientKind {
+				case engineHyper:
 					for i := 0; i < b.N; i++ {
 						if err := s.hcli.InvokePrebuilt(ctx, pb.MethodIngestTelemetry, hTelReq, schema.TelemetryAckTy, nil); err != nil {
 							b.Fatal(err)
 						}
 					}
-				} else {
+				case engineHyperGenGC:
+					for i := 0; i < b.N; i++ {
+						if _, err := s.gcli.IngestTelemetry(ctx, gTelReq); err != nil {
+							b.Fatal(err)
+						}
+					}
+				default:
 					for i := 0; i < b.N; i++ {
 						if _, err := s.cli.IngestTelemetry(ctx, telFixture); err != nil {
 							b.Fatal(err)
@@ -743,11 +927,16 @@ func runGRPCBenchSuite(b *testing.B, starter func(testing.TB, engineKind, ...grp
 				s := openMode(b, m)
 				defer closeMode(s)
 				// Warm up connection.
-				if m.clientKind == engineHyper {
+				switch m.clientKind {
+				case engineHyper:
 					if err := s.hcli.InvokePrebuilt(ctx, pb.EntityMethodPaths[0], hEntities[0], schema.EntityTypes[0], nil); err != nil {
 						b.Fatal(err)
 					}
-				} else {
+				case engineHyperGenGC:
+					if _, err := hpb.HandleEntityByIndex(ctx, s.gcli, 0, gEntities[0]); err != nil {
+						b.Fatal(err)
+					}
+				default:
 					if _, err := s.cli.HandleEntityByIndex(ctx, 0, entities[0]); err != nil {
 						b.Fatal(err)
 					}
@@ -755,14 +944,22 @@ func runGRPCBenchSuite(b *testing.B, starter func(testing.TB, engineKind, ...grp
 				b.SetBytes(entBytes)
 				b.ReportAllocs()
 				b.ResetTimer()
-				if m.clientKind == engineHyper {
+				switch m.clientKind {
+				case engineHyper:
 					for i := 0; i < b.N; i++ {
 						idx := entityOrder[i&4095]
 						if err := s.hcli.InvokePrebuilt(ctx, pb.EntityMethodPaths[idx], hEntities[idx], schema.EntityTypes[idx], nil); err != nil {
 							b.Fatal(err)
 						}
 					}
-				} else {
+				case engineHyperGenGC:
+					for i := 0; i < b.N; i++ {
+						idx := entityOrder[i&4095]
+						if _, err := hpb.HandleEntityByIndex(ctx, s.gcli, idx, gEntities[idx]); err != nil {
+							b.Fatal(err)
+						}
+					}
+				default:
 					for i := 0; i < b.N; i++ {
 						idx := entityOrder[i&4095]
 						if _, err := s.cli.HandleEntityByIndex(ctx, idx, entities[idx]); err != nil {

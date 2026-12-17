@@ -28,8 +28,8 @@ github.com/stoewer/go-strcase v1.3.1 h1:iS0MdW+kVTxgMoE1LAZyMiYJFKlOzLooE4Mxjirt
 github.com/stoewer/go-strcase v1.3.1/go.mod h1:fAH5hQ5pehh+j3nZfvwdk2RgEgQjAoM8wodgtPmh1xo=
 github.com/stretchr/testify v1.10.0 h1:Xv5erBjTwe/5IxqUQTdXv5kgmIvbHo3QQyRwhJsOfJA=
 github.com/stretchr/testify v1.10.0/go.mod h1:r2ic/lqez/lEtzL7wO/rwa5dbSLXVDPFyf8C91i36aY=
-github.com/tillknuesting/hyperpb-go v0.1.4-0.20261217123012-6260656b87a9 h1:OPIT6IUqn3O7SsNGvSt4WGUi3y03TV3CHvKvh0HHVwM=
-github.com/tillknuesting/hyperpb-go v0.1.4-0.20261217123012-6260656b87a9/go.mod h1:8I5DVmV3XUPa0vDvn+TyDTkMFgSsXvAAP3cKiKJ/VmY=
+github.com/tillknuesting/hyperpb-go v0.1.4-0.20261217142141-781109b05ada h1:zO73t7kCvjpneBj9nv7IolXUApUgqDnqhG9HSQvgy/g=
+github.com/tillknuesting/hyperpb-go v0.1.4-0.20261217142141-781109b05ada/go.mod h1:8I5DVmV3XUPa0vDvn+TyDTkMFgSsXvAAP3cKiKJ/VmY=
 github.com/timandy/routine v1.1.5 h1:LSpm7Iijwb9imIPlucl4krpr2EeCeAUvifiQ9Uf5X+M=
 github.com/timandy/routine v1.1.5/go.mod h1:kXslgIosdY8LW0byTyPnenDgn4/azt2euufAq9rK51w=
 golang.org/x/exp v0.0.0-20250813145105-42675adae3e6 h1:SbTAbRFnd5kjQXbczszQ0hdk3ctwYf3qBNH9jIsGclE=

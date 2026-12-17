@@ -25,7 +25,7 @@ import (
 )
 
 func main() {
-	engine := flag.String("engine", "std", "serialization engine: std | vt | hyperpb")
+	engine := flag.String("engine", "std", "serialization engine: std | vt | hyperpb | hypergen-gc | hypergen-pooled")
 	addr := flag.String("addr", ":50051", "listen address")
 	flag.Parse()
 
@@ -47,8 +47,14 @@ func main() {
 		schema := service.CompileHyperSchema()
 		srv = grpc.NewServer(grpc.ForceServerCodecV2(hypergrpc.NewCodec()))
 		service.NewHyperServer(schema).Register(srv)
+	case "hypergen-gc":
+		srv = grpc.NewServer(grpc.ForceServerCodecV2(hypergrpc.NewCodec()))
+		service.NewHyperGenServer().RegisterGCSafe(srv)
+	case "hypergen-pooled":
+		srv = grpc.NewServer(grpc.ForceServerCodecV2(hypergrpc.NewCodec()))
+		service.NewHyperGenServer().RegisterPooled(srv)
 	default:
-		log.Fatalf("unknown -engine %q (want std, vt, or hyperpb)", *engine)
+		log.Fatalf("unknown -engine %q (want std, vt, hyperpb, hypergen-gc, or hypergen-pooled)", *engine)
 	}
 
 	fmt.Printf("GatewayService (%d RPCs) listening on %s with engine=%s (startup %s)\n",

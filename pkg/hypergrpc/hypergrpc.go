@@ -75,6 +75,37 @@ func (p *slicePool) Put(bp *[]byte) {
 
 var _ mem.BufferPool = (*slicePool)(nil)
 
+type respArenaKey struct{}
+
+// arenaContext embeds context.Context directly inside callState so pooled-arena
+// handlers can look up hypergrpc.RespArena(ctx) with zero heap allocations.
+type arenaContext struct {
+	context.Context
+	arena *hyperpb.Shared
+}
+
+func (c *arenaContext) Value(key any) any {
+	if _, ok := key.(respArenaKey); ok {
+		return c.arena
+	}
+	return c.Context.Value(key)
+}
+
+// RespArena returns the pooled response *hyperpb.Shared arena attached to ctx
+// when a service is registered in pooled-arena mode, or nil in GC-safe mode
+// (or outside gRPC). Passing the result directly to generated constructors
+// like hpb.NewOrderBatchSummaryIn(hypergrpc.RespArena(ctx)) lets the exact
+// same handler run in both 100% GC-safe mode and 0-alloc pooled mode.
+func RespArena(ctx context.Context) *hyperpb.Shared {
+	if ctx == nil {
+		return nil
+	}
+	if a, ok := ctx.Value(respArenaKey{}).(*hyperpb.Shared); ok {
+		return a
+	}
+	return nil
+}
+
 // callState holds the pooled per-RPC *hyperpb.Shared arenas (separate for
 // request and response since distinct compiled MessageTypes own distinct
 // hyperpb Libraries) and the pinned incoming mem.Buffer reference for
@@ -82,6 +113,7 @@ var _ mem.BufferPool = (*slicePool)(nil)
 type callState struct {
 	reqShared  hyperpb.Shared
 	respShared hyperpb.Shared
+	ctx        arenaContext
 	req        *hyperpb.Message
 	resp       *hyperpb.Message
 	reqBuf     mem.Buffer
@@ -93,6 +125,8 @@ func (cs *callState) release() {
 		cs.reqBuf.Free()
 		cs.reqBuf = nil
 	}
+	cs.ctx.Context = nil
+	cs.ctx.arena = nil
 	cs.req = nil
 	cs.resp = nil
 	cs.reqShared.Free()
@@ -148,6 +182,8 @@ func (c *Codec) Marshal(v any) (mem.BufferSlice, error) {
 		return c.marshalHyper(x.resp)
 	case *hyperpb.Message:
 		return c.marshalHyper(x)
+	case hyperpb.Wrapper:
+		return c.marshalHyper(x.HyperMessage())
 	case proto.Message:
 		size := proto.Size(x)
 		opts := proto.MarshalOptions{UseCachedSize: true}
@@ -199,6 +235,12 @@ func (c *Codec) Unmarshal(data mem.BufferSlice, v any) error {
 		buf := data.MaterializeToBuffer(c.inPool)
 		defer buf.Free()
 		return x.Unmarshal(buf.ReadOnlyData())
+	case hyperpb.Wrapper:
+		// Generated GC-safe wrapper (e.g. *hpb.LogRecord): owns its own
+		// GC-managed arena, so disable aliasing for 100% retention safety.
+		buf := data.MaterializeToBuffer(c.inPool)
+		defer buf.Free()
+		return x.HyperMessage().Unmarshal(buf.ReadOnlyData())
 	case proto.Message:
 		buf := data.MaterializeToBuffer(c.inPool)
 		defer buf.Free()
@@ -255,8 +297,11 @@ func (o *serviceOwner) makeMethodHandler(fullMethod string, reqTy *hyperpb.Messa
 			return nil, err
 		}
 
+		cs.ctx.Context = ctx
+		cs.ctx.arena = &cs.respShared
+
 		if interceptor == nil {
-			resp, err := fn(ctx, &cs.respShared, cs.req)
+			resp, err := fn(&cs.ctx, &cs.respShared, cs.req)
 			if err != nil {
 				return nil, err
 			}
@@ -272,12 +317,17 @@ func (o *serviceOwner) makeMethodHandler(fullMethod string, reqTy *hyperpb.Messa
 		handler := func(ctx context.Context, req any) (any, error) {
 			return fn(ctx, &cs.respShared, req.(*hyperpb.Message))
 		}
-		respAny, err := interceptor(ctx, cs.req, info, handler)
+		respAny, err := interceptor(&cs.ctx, cs.req, info, handler)
 		if err != nil {
 			return nil, err
 		}
 		if hm, ok := respAny.(*hyperpb.Message); ok {
 			cs.resp = hm
+			handedOff = true
+			return cs, nil
+		}
+		if hw, ok := respAny.(hyperpb.Wrapper); ok {
+			cs.resp = hw.HyperMessage()
 			handedOff = true
 			return cs, nil
 		}
@@ -307,6 +357,36 @@ func RegisterService(s grpc.ServiceRegistrar, serviceName string, methods ...Met
 		Metadata:    serviceName,
 	}
 	s.RegisterService(sd, owner)
+}
+
+// TypedMethodSpec matches the HyperMethodSpec emitted by protoc-gen-go-hyperpb
+// (grpc=true) so RegisterPooledTypedService can run any standard generated
+// hyperpb Server implementation with pooled arenas and zero-copy frame pinning.
+type TypedMethodSpec struct {
+	Name    string
+	ReqType *hyperpb.MessageType
+	Invoke  func(srv any, ctx context.Context, req *hyperpb.Message) (*hyperpb.Message, error)
+}
+
+// RegisterPooledTypedService registers a protoc-gen-go-hyperpb Server
+// implementation on s in opt-in pooled-arena mode (0-alloc server hot path,
+// exposing the response arena via RespArena(ctx)).
+//
+// For 100% GC-safe mode (zero lifetime constraints), call the generated
+// Register<Service>Server(s, impl) directly instead.
+func RegisterPooledTypedService(s grpc.ServiceRegistrar, serviceName string, impl any, specs []TypedMethodSpec) {
+	methods := make([]Method, len(specs))
+	for i, sp := range specs {
+		invoke := sp.Invoke
+		methods[i] = Method{
+			Name:    sp.Name,
+			ReqType: sp.ReqType,
+			Handler: func(ctx context.Context, _ *hyperpb.Shared, req *hyperpb.Message) (*hyperpb.Message, error) {
+				return invoke(impl, ctx, req)
+			},
+		}
+	}
+	RegisterService(s, serviceName, methods...)
 }
 
 type clientState struct {

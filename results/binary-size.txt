@@ -1,8 +1,11 @@
-stripped_binary_bytes: 20054279
+stripped_binary_bytes: 25362695
 vtproto_codegen_text: 2177952 (2126.9 KiB)
+hpb_wrappers_text: 1754560 (1713.4 KiB)
+hpb_grpc_text: 265456 (259.2 KiB)
+hpb_hot200_text: 99200 (96.9 KiB)
 pb_std_text: 275888 (269.4 KiB)
-hyperpb_vm_text: 1389952 (1357.4 KiB)
-protobuf_runtime_text: 756576 (738.8 KiB)
-grpc_text: 492880 (481.3 KiB)
-total_text: 8584534 (8383.3 KiB)
+hyperpb_vm_text: 1448112 (1414.2 KiB)
+protobuf_runtime_text: 806176 (787.3 KiB)
+grpc_text: 493296 (481.7 KiB)
+total_text: 10803414 (10550.2 KiB)
 vtproto_generated_funcs: 1045
