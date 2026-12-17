@@ -161,4 +161,4 @@ make chart
 - [`tillknuesting/golang-protobuf-json`](https://github.com/tillknuesting/golang-protobuf-json) — 11-library serialization + 512-type L1i cache-thrashing benchmark suite
 - Upstream `bufbuild/hyperpb-go` bugs discovered while building this demo:
   1. `Shared.Free()` panic on unused zero-value arena: [`bufbuild/hyperpb-go#52`](https://github.com/bufbuild/hyperpb-go/issues/52) & PR [`#53`](https://github.com/bufbuild/hyperpb-go/pull/53)
-  2. `RelocatePageBoundary` `cap(data)` memory amplification on subslices of pooled gRPC buffers (fixed in `tillknuesting/hyperpb-go` @ `781109b`)
+  2. `RelocatePageBoundary` `cap(data)` memory amplification on subslices of pooled gRPC buffers: [`bufbuild/hyperpb-go#54`](https://github.com/bufbuild/hyperpb-go/issues/54) & PR [`#55`](https://github.com/bufbuild/hyperpb-go/pull/55) (also fixed in `tillknuesting/hyperpb-go` @ `781109b`)
